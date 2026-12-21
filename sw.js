@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tka-offline-suite-v5.8.1';
+const CACHE_NAME = 'tka-offline-suite-v5.9';
 
 const KATEX_ASSETS = [
   './assets/vendor/katex/katex.min.css',
@@ -30,13 +30,13 @@ const PRECACHE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './assets/css/style.css?v=5.8.1',
-  './assets/js/config.js?v=5.8.1',
-  './assets/js/db.js?v=5.8.1',
-  './assets/js/tka-framework.js?v=5.8.1',
-  './assets/js/analytics.js?v=5.8.1',
-  './assets/js/exam-engine.js?v=5.8.1',
-  './assets/js/app.js?v=5.8.1',
+  './assets/css/style.css?v=5.9',
+  './assets/js/config.js?v=5.9',
+  './assets/js/db.js?v=5.9',
+  './assets/js/tka-framework.js?v=5.9',
+  './assets/js/analytics.js?v=5.9',
+  './assets/js/exam-engine.js?v=5.9',
+  './assets/js/app.js?v=5.9',
   './assets/icons/icon.svg',
   './data/demo-mtk-smp.json?v=5.6',
   './data/demo-bind-smp.json?v=5.6',
