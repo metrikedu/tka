@@ -461,9 +461,14 @@ html, body {
 
 .landing-grid {
   display: grid;
-  grid-template-columns: 380px 1fr;
+  grid-template-columns: 380px minmax(0, 1fr);
   gap: 20px;
   align-items: start;
+}
+
+.landing-grid > .card {
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Form */
@@ -1561,7 +1566,7 @@ html, body {
   }
 
   .landing-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .meta-grid {
@@ -3786,5 +3791,56 @@ html, body {
   .cta-commercial-btn {
     width: 100%;
     text-align: center;
+  }
+}
+
+/* ===== v5.8 B2C FOOTER PANEL LINK & PARENT ACCESS ===== */
+.footer-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 10px;
+}
+
+.footer-panel-link {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.footer-panel-link:hover {
+  color: var(--primary);
+  border-color: var(--primary-border);
+  background: var(--primary-soft);
+}
+
+.parent-bypass-wrap {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-strong);
+  display: grid;
+  gap: 8px;
+}
+
+.lock-back-btn {
+  justify-content: center;
+  color: var(--muted);
+}
+
+.teacher-header-actions {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .footer-sep {
+    display: none;
   }
 }
