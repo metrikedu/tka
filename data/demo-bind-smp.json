@@ -1,0 +1,296 @@
+{
+    "package_id":  "DEMO-BIND-SMP",
+    "mapel":  "Bahasa Indonesia",
+    "paket":  "Demo Bahasa Indonesia SMP/MTs (10 Soal)",
+    "jenjang":  "SMP",
+    "versi":  "5.6.0",
+    "seed_version":  "2026.5-v5.6-multijenjang-demo",
+    "durasi_menit":  25,
+    "kode_akses":  "",
+    "mode_skor_kompleks":  "dikotomi",
+    "is_builtin":  true,
+    "is_demo":  true,
+    "deskripsi":  "Paket Demo gratis 10 soal Bahasa Indonesia SMP/MTs (25 menit, cuplikan resmi dari Paket 01 lengkap dengan diagram SVG \u0026 rumus KaTeX).",
+    "kisi_kisi":  [
+                      {
+                          "id":  "KP-01",
+                          "topik":  "Pemahaman Tekstual",
+                          "indikator":  "Cakupan resmi Pemahaman Tekstual jenjang SMP/MTs (3 butir).",
+                          "level":  "L1–L3",
+                          "jumlah_soal":  3
+                      },
+                      {
+                          "id":  "KP-02",
+                          "topik":  "Pemahaman Inferensial",
+                          "indikator":  "Cakupan resmi Pemahaman Inferensial jenjang SMP/MTs (4 butir).",
+                          "level":  "L1–L3",
+                          "jumlah_soal":  4
+                      },
+                      {
+                          "id":  "KP-03",
+                          "topik":  "Evaluasi dan Apresiasi",
+                          "indikator":  "Cakupan resmi Evaluasi dan Apresiasi jenjang SMP/MTs (3 butir).",
+                          "level":  "L1–L3",
+                          "jumlah_soal":  3
+                      }
+                  ],
+    "questions":  [
+                      {
+                          "id":  "SMP_B01",
+                          "nomor":  1,
+                          "indikator_id":  "KP-01",
+                          "elemen":  "Pemahaman Tekstual",
+                          "sub_elemen":  "Mengidentifikasi penggunaan istilah dalam berbagai bidang",
+                          "indikator":  "Mengidentifikasi makna istilah bidang lingkungan berdasarkan teks dan daftar istilah",
+                          "level":  "L1",
+                          "tipe_soal":  "pg_sederhana",
+                          "pertanyaan":  "Pada Teks 1, istilah yang merujuk pada lapisan tajuk alami pepohonan tinggi yang meneduhkan jalur pejalan kaki adalah ....",
+                          "opsi":  {
+                                       "A":  "ekowisata",
+                                       "B":  "flora endemik",
+                                       "C":  "kanopi",
+                                       "D":  "revitalisasi"
+                                   },
+                          "pembahasan":  "Berdasarkan Teks 1 dan Daftar Istilah, \u0027kanopi\u0027 adalah lapisan tajuk atau atap alami yang dibentuk oleh rimbunan cabang dan daun pohon tinggi.",
+                          "jenis_teks":  "Teks Informasi",
+                          "stimulus_grup":  "BIND-STIM-01",
+                          "stimulus":  "TEKS 1 — Taman Hutan Raya Kota\nTaman Hutan Raya Lembah Hijau diresmikan sebagai kawasan ekowisata sekaligus paru-paru kota sejak 2022. Kawasan seluas 18 hektare ini menyimpan lebih dari 90 jenis flora endemik yang dilindungi. Setelah melalui tahap revitalisasi, pengelola membangun jalur interpretasi sepanjang 1,5 kilometer yang dilengkapi papan informasi berkode QR. Pengunjung dapat berjalan santai di bawah teduhnya kanopi pepohonan tinggi sembari mempelajari fungsi resapan air bagi wilayah perkotaan. Jam operasional kawasan ini mulai pukul 06.30 hingga 17.00 WIB dengan tiket masuk terjangkau.\n\nTEKS 2 — Catatan Kunjungan di Akhir Pekan\nAkhir pekan lalu aku mengajak adikku ke Lembah Hijau. Begitu melangkah masuk, udara sejuk langsung menyambut kami. Rindangnya dedaunan membuat sinar matahari terik tersaring lembut! Hal paling seru adalah meniti jembatan kayu di jalur jalan kaki sambil memindai kode informasi pohon langka. Sayangnya, area parkir motor sempat penuh menjelang siang dan tempat duduk di dekat kolam ikan masih terbatas. Meski begitu, yuk sempatkan berlibur ke sini kalau ingin rehat sejenak dari bisingnya jalan raya!\n\nDAFTAR ISTILAH:\n• Ekowisata: kegiatan wisata yang berwawasan lingkungan dengan mengutamakan konservasi alam.\n• Flora endemik: tumbuhan asli yang hanya tumbuh secara alami di wilayah tertentu.\n• Revitalisasi: proses menghidupkan kembali atau memperbarui suatu kawasan agar lebih optimal.\n• Kanopi: lapisan tajuk atau atap alami yang dibentuk oleh rimbunan cabang dan daun pohon tinggi.\n• Jalur interpretasi: lintasan khusus pengunjung yang dirancang untuk edukasi alam.",
+                          "kunci":  "C",
+                          "source_nomor":  1
+                      },
+                      {
+                          "id":  "SMP_B02",
+                          "nomor":  2,
+                          "indikator_id":  "KP-02",
+                          "elemen":  "Pemahaman Inferensial",
+                          "sub_elemen":  "Menjelaskan kelogisan hubungan antarperistiwa, antargagasan, dan/atau antarinformasi dalam dan/atau antarteks",
+                          "indikator":  "Menjelaskan perbedaan fokus informasi antara dua teks ulasan",
+                          "level":  "L2",
+                          "tipe_soal":  "pg_kompleks",
+                          "pertanyaan":  "Informasi manakah yang hanya ditemukan pada Teks 2 dan tidak dibahas pada Teks 1?",
+                          "opsi":  {
+                                       "A":  "Kepadatan area parkir motor saat menjelang siang.",
+                                       "B":  "Keterbatasan jumlah tempat duduk di sekitar kolam ikan.",
+                                       "C":  "Luas kawasan Taman Hutan Raya Lembah Hijau sebesar 18 hektare.",
+                                       "D":  "Ajakan langsung kepada pembaca untuk berlibur melepas penat."
+                                   },
+                          "pembahasan":  "Teks 2 memuat pengalaman pribadi termasuk parkir motor penuh (A), keterbatasan tempat duduk dekat kolam (B), dan kalimat ajakan langsung (D). Luas 18 hektare (C) justru hanya ada di Teks 1.",
+                          "jenis_teks":  "Teks Informasi",
+                          "stimulus_grup":  "BIND-STIM-01",
+                          "stimulus":  "TEKS 1 — Taman Hutan Raya Kota\nTaman Hutan Raya Lembah Hijau diresmikan sebagai kawasan ekowisata sekaligus paru-paru kota sejak 2022. Kawasan seluas 18 hektare ini menyimpan lebih dari 90 jenis flora endemik yang dilindungi. Setelah melalui tahap revitalisasi, pengelola membangun jalur interpretasi sepanjang 1,5 kilometer yang dilengkapi papan informasi berkode QR. Pengunjung dapat berjalan santai di bawah teduhnya kanopi pepohonan tinggi sembari mempelajari fungsi resapan air bagi wilayah perkotaan. Jam operasional kawasan ini mulai pukul 06.30 hingga 17.00 WIB dengan tiket masuk terjangkau.\n\nTEKS 2 — Catatan Kunjungan di Akhir Pekan\nAkhir pekan lalu aku mengajak adikku ke Lembah Hijau. Begitu melangkah masuk, udara sejuk langsung menyambut kami. Rindangnya dedaunan membuat sinar matahari terik tersaring lembut! Hal paling seru adalah meniti jembatan kayu di jalur jalan kaki sambil memindai kode informasi pohon langka. Sayangnya, area parkir motor sempat penuh menjelang siang dan tempat duduk di dekat kolam ikan masih terbatas. Meski begitu, yuk sempatkan berlibur ke sini kalau ingin rehat sejenak dari bisingnya jalan raya!\n\nDAFTAR ISTILAH:\n• Ekowisata: kegiatan wisata yang berwawasan lingkungan dengan mengutamakan konservasi alam.\n• Flora endemik: tumbuhan asli yang hanya tumbuh secara alami di wilayah tertentu.\n• Revitalisasi: proses menghidupkan kembali atau memperbarui suatu kawasan agar lebih optimal.\n• Kanopi: lapisan tajuk atau atap alami yang dibentuk oleh rimbunan cabang dan daun pohon tinggi.\n• Jalur interpretasi: lintasan khusus pengunjung yang dirancang untuk edukasi alam.",
+                          "kunci":  [
+                                        "A",
+                                        "B",
+                                        "D"
+                                    ],
+                          "source_nomor":  2
+                      },
+                      {
+                          "id":  "SMP_B03",
+                          "nomor":  3,
+                          "indikator_id":  "KP-03",
+                          "elemen":  "Evaluasi dan Apresiasi",
+                          "sub_elemen":  "Menilai kesesuaian dan/atau keakuratan unsur, kebahasaan, atau isi berdasarkan perbandingan informasi dalam dan/atau antarteks",
+                          "indikator":  "Menilai ketepatan unsur kebahasaan dan penyajian antara dua teks informasi",
+                          "level":  "L3",
+                          "tipe_soal":  "pg_kategori",
+                          "pertanyaan":  "Rudi berpendapat bahwa Teks 2 terasa lebih akrab bagi pembaca remaja dibandingkan Teks 1. Tentukan kebenaran setiap pernyataan berikut mengenai perbedaan penyajian kedua teks!",
+                          "opsi":  {
+                                       "A":  "Teks 2 menggunakan kata ganti orang pertama (\u0027aku\u0027) dan bahasa yang lebih santai dibandingkan Teks 1.",
+                                       "B":  "Teks 1 menyajikan data objektif berupa luas kawasan, jumlah jenis flora, dan jam operasional.",
+                                       "C":  "Kedua teks sama-sama tidak menyinggung keberadaan kode QR atau pemindaian informasi pohon."
+                                   },
+                          "pembahasan":  "Teks 2 memakai sudut pandang \u0027aku\u0027 dan ungkapan santai seperti \u0027yuk\u0027 (P1 Benar). Teks 1 bersifat informatif objektif dengan angka luas, jumlah flora, dan jam buka (P2 Benar). Keduanya sebenarnya sama-sama menyinggung kode QR/pemindaian informasi pohon (P3 Salah).",
+                          "jenis_teks":  "Teks Informasi",
+                          "stimulus_grup":  "BIND-STIM-01",
+                          "stimulus":  "TEKS 1 — Taman Hutan Raya Kota\nTaman Hutan Raya Lembah Hijau diresmikan sebagai kawasan ekowisata sekaligus paru-paru kota sejak 2022. Kawasan seluas 18 hektare ini menyimpan lebih dari 90 jenis flora endemik yang dilindungi. Setelah melalui tahap revitalisasi, pengelola membangun jalur interpretasi sepanjang 1,5 kilometer yang dilengkapi papan informasi berkode QR. Pengunjung dapat berjalan santai di bawah teduhnya kanopi pepohonan tinggi sembari mempelajari fungsi resapan air bagi wilayah perkotaan. Jam operasional kawasan ini mulai pukul 06.30 hingga 17.00 WIB dengan tiket masuk terjangkau.\n\nTEKS 2 — Catatan Kunjungan di Akhir Pekan\nAkhir pekan lalu aku mengajak adikku ke Lembah Hijau. Begitu melangkah masuk, udara sejuk langsung menyambut kami. Rindangnya dedaunan membuat sinar matahari terik tersaring lembut! Hal paling seru adalah meniti jembatan kayu di jalur jalan kaki sambil memindai kode informasi pohon langka. Sayangnya, area parkir motor sempat penuh menjelang siang dan tempat duduk di dekat kolam ikan masih terbatas. Meski begitu, yuk sempatkan berlibur ke sini kalau ingin rehat sejenak dari bisingnya jalan raya!\n\nDAFTAR ISTILAH:\n• Ekowisata: kegiatan wisata yang berwawasan lingkungan dengan mengutamakan konservasi alam.\n• Flora endemik: tumbuhan asli yang hanya tumbuh secara alami di wilayah tertentu.\n• Revitalisasi: proses menghidupkan kembali atau memperbarui suatu kawasan agar lebih optimal.\n• Kanopi: lapisan tajuk atau atap alami yang dibentuk oleh rimbunan cabang dan daun pohon tinggi.\n• Jalur interpretasi: lintasan khusus pengunjung yang dirancang untuk edukasi alam.",
+                          "label_kategori":  "Benar|Salah",
+                          "kunci":  [
+                                        "B",
+                                        "B",
+                                        "S"
+                                    ],
+                          "source_nomor":  3
+                      },
+                      {
+                          "id":  "SMP_B04",
+                          "nomor":  4,
+                          "indikator_id":  "KP-01",
+                          "elemen":  "Pemahaman Tekstual",
+                          "sub_elemen":  "Mengidentifikasi informasi penting yang tersurat dalam teks",
+                          "indikator":  "Mengidentifikasi data tersurat dari teks dan infografis komposisi sampah",
+                          "level":  "L1",
+                          "tipe_soal":  "pg_sederhana",
+                          "pertanyaan":  "Berdasarkan teks dan infografis tersebut, jenis sampah yang menyumbang bobot 10 kg per hari di SMP Hijau Lestari adalah ....",
+                          "opsi":  {
+                                       "A":  "Organik (sisa makanan dan daun)",
+                                       "B":  "Plastik kemasan dan botol",
+                                       "C":  "Kertas dan kardus bekas",
+                                       "D":  "Residu tidak dapat didaur ulang"
+                                   },
+                          "pembahasan":  "Pada infografis tercantum jelas bahwa plastik kemasan \u0026 botol mencapai 25% dari 40 kg, yaitu 10 kg per hari.",
+                          "jenis_teks":  "Teks Informasi",
+                          "stimulus_grup":  "BIND-STIM-02",
+                          "stimulus":  "Audit Bank Sampah SMP Hijau Lestari\nSetiap hari sekolah menghasilkan tumpukan sampah dari aktivitas kantin, ruang kelas, dan halaman. Pada awal 2026, pengurus OSIS bersama tim Adiwiyata melakukan penimbangan rutin selama satu bulan untuk memetakan jenis sampah harian. Hasil audit menunjukkan bahwa lebih dari separuh sampah sekolah sebenarnya berupa bahan organik seperti sisa makanan dan guguran daun yang mudah diolah menjadi kompos.\n\nSementara itu, sampah plastik kemasan menempati urutan kedua terbanyak karena banyak siswa masih membeli minuman gelas sekali pakai saat jam istirahat. Melalui data infografis di samping, pihak sekolah meluncurkan gerakan membawa botol minum (tumbler) pribadi dan menyediakan tiga unit komposter aerob di kebun sekolah. Jika warga sekolah disiplin memilah sejak dari kelas, beban sampah yang dikirim ke Tempat Pemrosesan Akhir (TPA) ditargetkan turun drastis dalam enam bulan.",
+                          "gambar":  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NDAgMzIwIiB3aWR0aD0iNTQwIiBoZWlnaHQ9IjMyMCIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBzdHlsZT0iYmFja2dyb3VuZDojRkZGRkZGO2ZvbnQtZmFtaWx5OidEZWphVnUgU2FucycsQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWY7Ij4KICA8cmVjdCB3aWR0aD0iNTQwIiBoZWlnaHQ9IjMyMCIgZmlsbD0iI0ZGRkZGRiIvPgogIDxyZWN0IHg9IjE0IiB5PSIxNCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSIyOTIiIHJ4PSIxMCIgZmlsbD0iI0Y4RkFGQyIgc3Ryb2tlPSIjQ0JENUUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxyZWN0IHg9IjE0IiB5PSIxNCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI0NCIgcng9IjEwIiBmaWxsPSIjMUIzNjVEIi8+CiAgPHJlY3QgeD0iMTQiIHk9IjQyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjE2IiBmaWxsPSIjMUIzNjVEIi8+CiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSIyNzAiIHk9IjQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0ZGRkZGRiI+SU5GT0dSQUZJUyBLT01QT1NJU0kgU0FNUEFIIEhBUklBTiBTTVAgSElKQVUgTEVTVEFSSTwvdGV4dD4KICA8dGV4dCBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIEFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIHg9IjI3MCIgeT0iNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMzMzQxNTUiPlJhdGEtcmF0YSBUaW1idWxhbiBTYW1wYWg6IDQwIGtnL2hhcmkgKEhhc2lsIEF1ZGl0IEJhbmsgU2FtcGFoIFNla29sYWgsIDIwMjYpPC90ZXh0PgogIDwhLS0gSG9yaXpvbnRhbCBzdGFja2VkIGJhcnMgLS0+CiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSIzNCIgeT0iMTEyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFCMzY1RCI+T3JnYW5payAoU2lzYSBNYWthbmFuICZhbXA7IERhdW4pPC90ZXh0PgogIDxyZWN0IHg9IjIzNSIgeT0iOTgiIHdpZHRoPSIyMTYiIGhlaWdodD0iMjIiIHJ4PSI0IiBmaWxsPSIjMTU4MDNEIi8+CiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSI0NTgiIHk9IjExNCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxNTgwM0QiPjU1JSAoMjIga2cpPC90ZXh0PgoKICA8dGV4dCBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIEFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIHg9IjM0IiB5PSIxNDgiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMUIzNjVEIj5QbGFzdGlrIEtlbWFzYW4gJmFtcDsgQm90b2w8L3RleHQ+CiAgPHJlY3QgeD0iMjM1IiB5PSIxMzQiIHdpZHRoPSI5OCIgaGVpZ2h0PSIyMiIgcng9IjQiIGZpbGw9IiNEQzI2MjYiLz4KICA8dGV4dCBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIEFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIHg9IjM0MCIgeT0iMTUwIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0RDMjYyNiI+MjUlICgxMCBrZyk8L3RleHQ+CgogIDx0ZXh0IGZvbnQtZmFtaWx5PSJEZWphVnUgU2FucywgQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgeD0iMzQiIHk9IjE4NCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxQjM2NUQiPktlcnRhcyAmYW1wOyBLYXJkdXMgQmVrYXM8L3RleHQ+CiAgPHJlY3QgeD0iMjM1IiB5PSIxNzAiIHdpZHRoPSI1OSIgaGVpZ2h0PSIyMiIgcng9IjQiIGZpbGw9IiMyNTYzRUIiLz4KICA8dGV4dCBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIEFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIHg9IjMwMSIgeT0iMTg2IiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzI1NjNFQiI+MTUlICg2IGtnKTwvdGV4dD4KCiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSIzNCIgeT0iMjIwIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFCMzY1RCI+UmVzaWR1IChUaWRhayBEYXBhdCBEaWRhdXIgVWxhbmcpPC90ZXh0PgogIDxyZWN0IHg9IjIzNSIgeT0iMjA2IiB3aWR0aD0iMjAiIGhlaWdodD0iMjIiIHJ4PSI0IiBmaWxsPSIjNjQ3NDhCIi8+CiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSIyNjIiIHk9IjIyMiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM0NzU1NjkiPjUlICgyIGtnKTwvdGV4dD4KCiAgPCEtLSBUYXJnZXQgQm94IC0tPgogIDxyZWN0IHg9IjM0IiB5PSIyNDYiIHdpZHRoPSI0NzIiIGhlaWdodD0iNDQiIHJ4PSI2IiBmaWxsPSIjRUZGNkZGIiBzdHJva2U9IiM5M0M1RkQiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSIyNzAiIHk9IjI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMS41IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFCMzY1RCI+UHJvZ3JhbSBTZWtvbGFoOiBLb21wb3N0ZXIgT3JnYW5payArIFdhamliIFR1bWJsZXIgS2FudGluPC90ZXh0PgogIDx0ZXh0IGZvbnQtZmFtaWx5PSJEZWphVnUgU2FucywgQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgeD0iMjcwIiB5PSIyODEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMzMzQxNTUiPlRhcmdldCBQZW5ndXJhbmdhbiBTYW1wYWgga2UgVFBBIGRhbGFtIDYgQnVsYW46IFR1cnVuIGhpbmdnYSA4MCU8L3RleHQ+Cjwvc3ZnPg==",
+                          "kunci":  "B",
+                          "source_nomor":  4
+                      },
+                      {
+                          "id":  "SMP_B05",
+                          "nomor":  5,
+                          "indikator_id":  "KP-02",
+                          "elemen":  "Pemahaman Inferensial",
+                          "sub_elemen":  "Menjelaskan kelogisan hubungan antarperistiwa, antargagasan, dan/atau antarinformasi dalam dan/atau antarteks",
+                          "indikator":  "Menjelaskan hubungan sebab-akibat antara perilaku warga sekolah dan strategi pengelolaan sampah",
+                          "level":  "L2",
+                          "tipe_soal":  "pg_kompleks",
+                          "pertanyaan":  "Manakah keterkaitan logis yang tepat antara hasil audit sampah dan program yang diluncurkan sekolah?",
+                          "opsi":  {
+                                       "A":  "Penyediaan komposter aerob tepat sasaran karena sampah organik mencapai lebih dari separuh total sampah harian.",
+                                       "B":  "Gerakan membawa tumbler bertujuan menekan timbulan sampah plastik kemasan yang berada di peringkat kedua.",
+                                       "C":  "Sampah kertas merupakan penyumbang terbesar sehingga seluruh tugas kelas harus ditiadakan.",
+                                       "D":  "Pemilahan sampah sejak dari kelas mendukung target pengurangan sampah menuju TPA hingga 80%."
+                                   },
+                          "pembahasan":  "Sampah organik 55% cocok diatasi dengan komposter (A benar), plastik 25% ditekan lewat tumbler (B benar), dan pemilahan mendukung target turun 80% ke TPA (D benar). Kertas hanya 15%, bukan terbesar (C salah).",
+                          "jenis_teks":  "Teks Informasi",
+                          "stimulus_grup":  "BIND-STIM-02",
+                          "stimulus":  "Audit Bank Sampah SMP Hijau Lestari\nSetiap hari sekolah menghasilkan tumpukan sampah dari aktivitas kantin, ruang kelas, dan halaman. Pada awal 2026, pengurus OSIS bersama tim Adiwiyata melakukan penimbangan rutin selama satu bulan untuk memetakan jenis sampah harian. Hasil audit menunjukkan bahwa lebih dari separuh sampah sekolah sebenarnya berupa bahan organik seperti sisa makanan dan guguran daun yang mudah diolah menjadi kompos.\n\nSementara itu, sampah plastik kemasan menempati urutan kedua terbanyak karena banyak siswa masih membeli minuman gelas sekali pakai saat jam istirahat. Melalui data infografis di samping, pihak sekolah meluncurkan gerakan membawa botol minum (tumbler) pribadi dan menyediakan tiga unit komposter aerob di kebun sekolah. Jika warga sekolah disiplin memilah sejak dari kelas, beban sampah yang dikirim ke Tempat Pemrosesan Akhir (TPA) ditargetkan turun drastis dalam enam bulan.",
+                          "gambar":  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NDAgMzIwIiB3aWR0aD0iNTQwIiBoZWlnaHQ9IjMyMCIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBzdHlsZT0iYmFja2dyb3VuZDojRkZGRkZGO2ZvbnQtZmFtaWx5OidEZWphVnUgU2FucycsQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWY7Ij4KICA8cmVjdCB3aWR0aD0iNTQwIiBoZWlnaHQ9IjMyMCIgZmlsbD0iI0ZGRkZGRiIvPgogIDxyZWN0IHg9IjE0IiB5PSIxNCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSIyOTIiIHJ4PSIxMCIgZmlsbD0iI0Y4RkFGQyIgc3Ryb2tlPSIjQ0JENUUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxyZWN0IHg9IjE0IiB5PSIxNCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI0NCIgcng9IjEwIiBmaWxsPSIjMUIzNjVEIi8+CiAgPHJlY3QgeD0iMTQiIHk9IjQyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjE2IiBmaWxsPSIjMUIzNjVEIi8+CiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSIyNzAiIHk9IjQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0ZGRkZGRiI+SU5GT0dSQUZJUyBLT01QT1NJU0kgU0FNUEFIIEhBUklBTiBTTVAgSElKQVUgTEVTVEFSSTwvdGV4dD4KICA8dGV4dCBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIEFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIHg9IjI3MCIgeT0iNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMzMzQxNTUiPlJhdGEtcmF0YSBUaW1idWxhbiBTYW1wYWg6IDQwIGtnL2hhcmkgKEhhc2lsIEF1ZGl0IEJhbmsgU2FtcGFoIFNla29sYWgsIDIwMjYpPC90ZXh0PgogIDwhLS0gSG9yaXpvbnRhbCBzdGFja2VkIGJhcnMgLS0+CiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSIzNCIgeT0iMTEyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFCMzY1RCI+T3JnYW5payAoU2lzYSBNYWthbmFuICZhbXA7IERhdW4pPC90ZXh0PgogIDxyZWN0IHg9IjIzNSIgeT0iOTgiIHdpZHRoPSIyMTYiIGhlaWdodD0iMjIiIHJ4PSI0IiBmaWxsPSIjMTU4MDNEIi8+CiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSI0NTgiIHk9IjExNCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxNTgwM0QiPjU1JSAoMjIga2cpPC90ZXh0PgoKICA8dGV4dCBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIEFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIHg9IjM0IiB5PSIxNDgiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMUIzNjVEIj5QbGFzdGlrIEtlbWFzYW4gJmFtcDsgQm90b2w8L3RleHQ+CiAgPHJlY3QgeD0iMjM1IiB5PSIxMzQiIHdpZHRoPSI5OCIgaGVpZ2h0PSIyMiIgcng9IjQiIGZpbGw9IiNEQzI2MjYiLz4KICA8dGV4dCBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIEFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIHg9IjM0MCIgeT0iMTUwIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0RDMjYyNiI+MjUlICgxMCBrZyk8L3RleHQ+CgogIDx0ZXh0IGZvbnQtZmFtaWx5PSJEZWphVnUgU2FucywgQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgeD0iMzQiIHk9IjE4NCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxQjM2NUQiPktlcnRhcyAmYW1wOyBLYXJkdXMgQmVrYXM8L3RleHQ+CiAgPHJlY3QgeD0iMjM1IiB5PSIxNzAiIHdpZHRoPSI1OSIgaGVpZ2h0PSIyMiIgcng9IjQiIGZpbGw9IiMyNTYzRUIiLz4KICA8dGV4dCBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIEFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIHg9IjMwMSIgeT0iMTg2IiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzI1NjNFQiI+MTUlICg2IGtnKTwvdGV4dD4KCiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSIzNCIgeT0iMjIwIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFCMzY1RCI+UmVzaWR1IChUaWRhayBEYXBhdCBEaWRhdXIgVWxhbmcpPC90ZXh0PgogIDxyZWN0IHg9IjIzNSIgeT0iMjA2IiB3aWR0aD0iMjAiIGhlaWdodD0iMjIiIHJ4PSI0IiBmaWxsPSIjNjQ3NDhCIi8+CiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSIyNjIiIHk9IjIyMiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM0NzU1NjkiPjUlICgyIGtnKTwvdGV4dD4KCiAgPCEtLSBUYXJnZXQgQm94IC0tPgogIDxyZWN0IHg9IjM0IiB5PSIyNDYiIHdpZHRoPSI0NzIiIGhlaWdodD0iNDQiIHJ4PSI2IiBmaWxsPSIjRUZGNkZGIiBzdHJva2U9IiM5M0M1RkQiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSIyNzAiIHk9IjI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMS41IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFCMzY1RCI+UHJvZ3JhbSBTZWtvbGFoOiBLb21wb3N0ZXIgT3JnYW5payArIFdhamliIFR1bWJsZXIgS2FudGluPC90ZXh0PgogIDx0ZXh0IGZvbnQtZmFtaWx5PSJEZWphVnUgU2FucywgQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgeD0iMjcwIiB5PSIyODEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMzMzQxNTUiPlRhcmdldCBQZW5ndXJhbmdhbiBTYW1wYWgga2UgVFBBIGRhbGFtIDYgQnVsYW46IFR1cnVuIGhpbmdnYSA4MCU8L3RleHQ+Cjwvc3ZnPg==",
+                          "kunci":  [
+                                        "A",
+                                        "B",
+                                        "D"
+                                    ],
+                          "source_nomor":  5
+                      },
+                      {
+                          "id":  "SMP_B06",
+                          "nomor":  6,
+                          "indikator_id":  "KP-03",
+                          "elemen":  "Evaluasi dan Apresiasi",
+                          "sub_elemen":  "Menilai relevansi peristiwa dalam teks dengan kehidupan sehari-hari",
+                          "indikator":  "Menilai relevansi program pengelolaan sampah sekolah dengan penerapan sehari-hari",
+                          "level":  "L3",
+                          "tipe_soal":  "pg_kategori",
+                          "pertanyaan":  "Pengurus OSIS di sekolah lain ingin meniru gerakan SMP Hijau Lestari. Tentukan kesesuaian setiap usulan kegiatan berikut dengan prinsip pengelolaan sampah pada teks!",
+                          "opsi":  {
+                                       "A":  "Menyediakan galon isi ulang air minum di setiap lorong kelas untuk mendukung gerakan membawa tumbler.",
+                                       "B":  "Mencampur seluruh sampah daun dan bungkus plastik ke dalam satu karung agar pengangkutan ke TPA lebih cepat.",
+                                       "C":  "Memanfaatkan hasil kompos dari sisa makanan kantin untuk menyuburkan tanaman di kebun sekolah."
+                                   },
+                          "pembahasan":  "Galon isi ulang mendukung pengurangan plastik sekali pakai (P1 Sesuai). Mencampur sampah justru bertentangan dengan disiplin pemilahan (P2 Tidak Sesuai). Mengolah organik menjadi kompos kebun sekolah selaras dengan program komposter (P3 Sesuai).",
+                          "jenis_teks":  "Teks Informasi",
+                          "stimulus_grup":  "BIND-STIM-02",
+                          "stimulus":  "Audit Bank Sampah SMP Hijau Lestari\nSetiap hari sekolah menghasilkan tumpukan sampah dari aktivitas kantin, ruang kelas, dan halaman. Pada awal 2026, pengurus OSIS bersama tim Adiwiyata melakukan penimbangan rutin selama satu bulan untuk memetakan jenis sampah harian. Hasil audit menunjukkan bahwa lebih dari separuh sampah sekolah sebenarnya berupa bahan organik seperti sisa makanan dan guguran daun yang mudah diolah menjadi kompos.\n\nSementara itu, sampah plastik kemasan menempati urutan kedua terbanyak karena banyak siswa masih membeli minuman gelas sekali pakai saat jam istirahat. Melalui data infografis di samping, pihak sekolah meluncurkan gerakan membawa botol minum (tumbler) pribadi dan menyediakan tiga unit komposter aerob di kebun sekolah. Jika warga sekolah disiplin memilah sejak dari kelas, beban sampah yang dikirim ke Tempat Pemrosesan Akhir (TPA) ditargetkan turun drastis dalam enam bulan.",
+                          "gambar":  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NDAgMzIwIiB3aWR0aD0iNTQwIiBoZWlnaHQ9IjMyMCIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBzdHlsZT0iYmFja2dyb3VuZDojRkZGRkZGO2ZvbnQtZmFtaWx5OidEZWphVnUgU2FucycsQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWY7Ij4KICA8cmVjdCB3aWR0aD0iNTQwIiBoZWlnaHQ9IjMyMCIgZmlsbD0iI0ZGRkZGRiIvPgogIDxyZWN0IHg9IjE0IiB5PSIxNCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSIyOTIiIHJ4PSIxMCIgZmlsbD0iI0Y4RkFGQyIgc3Ryb2tlPSIjQ0JENUUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxyZWN0IHg9IjE0IiB5PSIxNCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI0NCIgcng9IjEwIiBmaWxsPSIjMUIzNjVEIi8+CiAgPHJlY3QgeD0iMTQiIHk9IjQyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjE2IiBmaWxsPSIjMUIzNjVEIi8+CiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSIyNzAiIHk9IjQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0ZGRkZGRiI+SU5GT0dSQUZJUyBLT01QT1NJU0kgU0FNUEFIIEhBUklBTiBTTVAgSElKQVUgTEVTVEFSSTwvdGV4dD4KICA8dGV4dCBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIEFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIHg9IjI3MCIgeT0iNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMzMzQxNTUiPlJhdGEtcmF0YSBUaW1idWxhbiBTYW1wYWg6IDQwIGtnL2hhcmkgKEhhc2lsIEF1ZGl0IEJhbmsgU2FtcGFoIFNla29sYWgsIDIwMjYpPC90ZXh0PgogIDwhLS0gSG9yaXpvbnRhbCBzdGFja2VkIGJhcnMgLS0+CiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSIzNCIgeT0iMTEyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFCMzY1RCI+T3JnYW5payAoU2lzYSBNYWthbmFuICZhbXA7IERhdW4pPC90ZXh0PgogIDxyZWN0IHg9IjIzNSIgeT0iOTgiIHdpZHRoPSIyMTYiIGhlaWdodD0iMjIiIHJ4PSI0IiBmaWxsPSIjMTU4MDNEIi8+CiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSI0NTgiIHk9IjExNCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxNTgwM0QiPjU1JSAoMjIga2cpPC90ZXh0PgoKICA8dGV4dCBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIEFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIHg9IjM0IiB5PSIxNDgiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMUIzNjVEIj5QbGFzdGlrIEtlbWFzYW4gJmFtcDsgQm90b2w8L3RleHQ+CiAgPHJlY3QgeD0iMjM1IiB5PSIxMzQiIHdpZHRoPSI5OCIgaGVpZ2h0PSIyMiIgcng9IjQiIGZpbGw9IiNEQzI2MjYiLz4KICA8dGV4dCBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIEFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIHg9IjM0MCIgeT0iMTUwIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0RDMjYyNiI+MjUlICgxMCBrZyk8L3RleHQ+CgogIDx0ZXh0IGZvbnQtZmFtaWx5PSJEZWphVnUgU2FucywgQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgeD0iMzQiIHk9IjE4NCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxQjM2NUQiPktlcnRhcyAmYW1wOyBLYXJkdXMgQmVrYXM8L3RleHQ+CiAgPHJlY3QgeD0iMjM1IiB5PSIxNzAiIHdpZHRoPSI1OSIgaGVpZ2h0PSIyMiIgcng9IjQiIGZpbGw9IiMyNTYzRUIiLz4KICA8dGV4dCBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIEFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIHg9IjMwMSIgeT0iMTg2IiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzI1NjNFQiI+MTUlICg2IGtnKTwvdGV4dD4KCiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSIzNCIgeT0iMjIwIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFCMzY1RCI+UmVzaWR1IChUaWRhayBEYXBhdCBEaWRhdXIgVWxhbmcpPC90ZXh0PgogIDxyZWN0IHg9IjIzNSIgeT0iMjA2IiB3aWR0aD0iMjAiIGhlaWdodD0iMjIiIHJ4PSI0IiBmaWxsPSIjNjQ3NDhCIi8+CiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSIyNjIiIHk9IjIyMiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM0NzU1NjkiPjUlICgyIGtnKTwvdGV4dD4KCiAgPCEtLSBUYXJnZXQgQm94IC0tPgogIDxyZWN0IHg9IjM0IiB5PSIyNDYiIHdpZHRoPSI0NzIiIGhlaWdodD0iNDQiIHJ4PSI2IiBmaWxsPSIjRUZGNkZGIiBzdHJva2U9IiM5M0M1RkQiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiB4PSIyNzAiIHk9IjI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMS41IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFCMzY1RCI+UHJvZ3JhbSBTZWtvbGFoOiBLb21wb3N0ZXIgT3JnYW5payArIFdhamliIFR1bWJsZXIgS2FudGluPC90ZXh0PgogIDx0ZXh0IGZvbnQtZmFtaWx5PSJEZWphVnUgU2FucywgQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgeD0iMjcwIiB5PSIyODEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMzMzQxNTUiPlRhcmdldCBQZW5ndXJhbmdhbiBTYW1wYWgga2UgVFBBIGRhbGFtIDYgQnVsYW46IFR1cnVuIGhpbmdnYSA4MCU8L3RleHQ+Cjwvc3ZnPg==",
+                          "label_kategori":  "Sesuai|Tidak Sesuai",
+                          "kunci":  [
+                                        "S",
+                                        "T",
+                                        "S"
+                                    ],
+                          "source_nomor":  6
+                      },
+                      {
+                          "id":  "SMP_B19",
+                          "nomor":  7,
+                          "indikator_id":  "KP-01",
+                          "elemen":  "Pemahaman Tekstual",
+                          "sub_elemen":  "Mengidentifikasi objek dan/atau latar berdasarkan kosakata yang digunakan dalam teks fiksi atau nonfiksi",
+                          "indikator":  "Mengidentifikasi latar tempat dan suasana berdasarkan kosakata dalam cerpen",
+                          "level":  "L1",
+                          "tipe_soal":  "pg_sederhana",
+                          "pertanyaan":  "Berdasarkan kosakata pada paragraf pertama dan kedua, latar tempat yang berkaitan dengan usaha Bima mengumpulkan uang tambahan adalah ....",
+                          "opsi":  {
+                                       "A":  "lapangan sekolah dan ruang kelas",
+                                       "B":  "etalase toko sepatu di sudut pasar",
+                                       "C":  "kios fotokopi milik Pak Harun",
+                                       "D":  "bengkel tambal ban milik ayahnya"
+                                   },
+                          "pembahasan":  "Paragraf kedua menyebutkan Bima menabung uang jajannya dan membantu Pak Harun merapikan buku di kios fotokopi setiap Sabtu sore untuk menambah tabungannya.",
+                          "jenis_teks":  "Teks Fiksi",
+                          "stimulus_grup":  "BIND-STIM-07",
+                          "stimulus":  "Sepatu Kanvas di Rak Kedua\nSetiap pulang sekolah, Bima selalu berhenti sejenak di depan etalase toko sepatu sudut pasar. Di rak kedua, sepasang sepatu kanvas biru tua dengan sol karet putih terpajang rapi. Sepatu olahraganya sendiri sudah robek di bagian ujung kanan dan kerap kemasukan air saat hujan turun di lapangan sekolah.\n\nBima tahu ayahnya belum lama pulih dari sakit sehingga penghasilan bengkel tambal ban masih pas-pasan. Alih-alih merengek, Bima menyisihkan setengah uang jajannya ke dalam kaleng bekas biskuit dan membantu Pak Harun merapikan buku di kios fotokopi setiap Sabtu sore. Tiga bulan berlalu. Ketika kaleng itu dibuka di meja makan, uangnya masih kurang tiga puluh ribu rupiah dari harga di etalase.\n\nKeesokan harinya, hujan deras turun sejak pagi. Saat Bima hendak berangkat, ibunya menyodorkan sepasang sepatu kanvas biru tua yang dibungkus plastik bening. \u0027Ayah dan Ibu menambah kekurangannya dari tabungan kecil di rumah. Kamu sudah belajar sabar dan bekerja keras, Nak,\u0027 ujar ibunya lembut. Bima menunduk, menatap sepatu barunya dengan dada hangat yang sulit ia jelaskan.",
+                          "kunci":  "C",
+                          "source_nomor":  19
+                      },
+                      {
+                          "id":  "SMP_B20",
+                          "nomor":  8,
+                          "indikator_id":  "KP-02",
+                          "elemen":  "Pemahaman Inferensial",
+                          "sub_elemen":  "Menyimpulkan ide pokok, gagasan pendukung, tokoh, peristiwa, latar, dan/atau nilai-nilai dalam dan/atau antarteks",
+                          "indikator":  "Menyimpulkan karakter tokoh dan nilai-nilai dalam cerita fiksi",
+                          "level":  "L2",
+                          "tipe_soal":  "pg_kompleks",
+                          "pertanyaan":  "Karakter tokoh Bima yang tergambar secara tersirat melalui tindakannya dalam cerita adalah ....",
+                          "opsi":  {
+                                       "A":  "Peka dan pengertian terhadap kondisi ekonomi keluarga.",
+                                       "B":  "Tekun dan mandiri dalam berusaha mencapai keinginan.",
+                                       "C":  "Mudah menyerah saat tabungannya belum mencukupi harga sepatu.",
+                                       "D":  "Menghargai jerih payah dan kasih sayang orang tuanya."
+                                   },
+                          "pembahasan":  "Bima tidak merengek karena tahu ayahnya baru pulih (A), menabung tiga bulan dan membantu di kios fotokopi (B), serta merasa hangat terharu atas dukungan orang tuanya (D). Ia tidak menyerah (C salah).",
+                          "jenis_teks":  "Teks Fiksi",
+                          "stimulus_grup":  "BIND-STIM-07",
+                          "stimulus":  "Sepatu Kanvas di Rak Kedua\nSetiap pulang sekolah, Bima selalu berhenti sejenak di depan etalase toko sepatu sudut pasar. Di rak kedua, sepasang sepatu kanvas biru tua dengan sol karet putih terpajang rapi. Sepatu olahraganya sendiri sudah robek di bagian ujung kanan dan kerap kemasukan air saat hujan turun di lapangan sekolah.\n\nBima tahu ayahnya belum lama pulih dari sakit sehingga penghasilan bengkel tambal ban masih pas-pasan. Alih-alih merengek, Bima menyisihkan setengah uang jajannya ke dalam kaleng bekas biskuit dan membantu Pak Harun merapikan buku di kios fotokopi setiap Sabtu sore. Tiga bulan berlalu. Ketika kaleng itu dibuka di meja makan, uangnya masih kurang tiga puluh ribu rupiah dari harga di etalase.\n\nKeesokan harinya, hujan deras turun sejak pagi. Saat Bima hendak berangkat, ibunya menyodorkan sepasang sepatu kanvas biru tua yang dibungkus plastik bening. \u0027Ayah dan Ibu menambah kekurangannya dari tabungan kecil di rumah. Kamu sudah belajar sabar dan bekerja keras, Nak,\u0027 ujar ibunya lembut. Bima menunduk, menatap sepatu barunya dengan dada hangat yang sulit ia jelaskan.",
+                          "kunci":  [
+                                        "A",
+                                        "B",
+                                        "D"
+                                    ],
+                          "source_nomor":  20
+                      },
+                      {
+                          "id":  "SMP_B21",
+                          "nomor":  9,
+                          "indikator_id":  "KP-03",
+                          "elemen":  "Evaluasi dan Apresiasi",
+                          "sub_elemen":  "Menyimpulkan respons emosional terhadap unsur teks fiksi",
+                          "indikator":  "Menyimpulkan respons emosional pembaca terhadap peristiwa akhir cerita fiksi",
+                          "level":  "L3",
+                          "tipe_soal":  "pg_kategori",
+                          "pertanyaan":  "Setelah membaca cerpen tersebut, tiga siswa menyampaikan tanggapannya tentang bagian akhir cerita. Tentukan apakah kamu Setuju atau Tidak Setuju dengan tanggapan mereka!",
+                          "opsi":  {
+                                       "A":  "Nadia merasa terharu karena perjuangan sabar Bima diam-diam dihargai oleh kedua orang tuanya.",
+                                       "B":  "Farhan menilai cerita berakhir mengecewakan karena Bima dianggap malas dan hanya mengandalkan orang tua.",
+                                       "C":  "Lina merasakan kehangatan keluarga dari cara ibu Bima menyampaikan penghargaan atas kerja keras anaknya."
+                                   },
+                          "pembahasan":  "Rasa haru atas penghargaan usaha Bima (Nadia: Setuju) dan kehangatan keluarga (Lina: Setuju) selaras dengan akhir cerita. Tanggapan Farhan keliru karena Bima sudah menabung dan bekerja keras selama tiga bulan (Tidak Setuju).",
+                          "jenis_teks":  "Teks Fiksi",
+                          "stimulus_grup":  "BIND-STIM-07",
+                          "stimulus":  "Sepatu Kanvas di Rak Kedua\nSetiap pulang sekolah, Bima selalu berhenti sejenak di depan etalase toko sepatu sudut pasar. Di rak kedua, sepasang sepatu kanvas biru tua dengan sol karet putih terpajang rapi. Sepatu olahraganya sendiri sudah robek di bagian ujung kanan dan kerap kemasukan air saat hujan turun di lapangan sekolah.\n\nBima tahu ayahnya belum lama pulih dari sakit sehingga penghasilan bengkel tambal ban masih pas-pasan. Alih-alih merengek, Bima menyisihkan setengah uang jajannya ke dalam kaleng bekas biskuit dan membantu Pak Harun merapikan buku di kios fotokopi setiap Sabtu sore. Tiga bulan berlalu. Ketika kaleng itu dibuka di meja makan, uangnya masih kurang tiga puluh ribu rupiah dari harga di etalase.\n\nKeesokan harinya, hujan deras turun sejak pagi. Saat Bima hendak berangkat, ibunya menyodorkan sepasang sepatu kanvas biru tua yang dibungkus plastik bening. \u0027Ayah dan Ibu menambah kekurangannya dari tabungan kecil di rumah. Kamu sudah belajar sabar dan bekerja keras, Nak,\u0027 ujar ibunya lembut. Bima menunduk, menatap sepatu barunya dengan dada hangat yang sulit ia jelaskan.",
+                          "label_kategori":  "Setuju|Tidak Setuju",
+                          "kunci":  [
+                                        "S",
+                                        "T",
+                                        "S"
+                                    ],
+                          "source_nomor":  21
+                      },
+                      {
+                          "id":  "SMP_B23",
+                          "nomor":  10,
+                          "indikator_id":  "KP-02",
+                          "elemen":  "Pemahaman Inferensial",
+                          "sub_elemen":  "Menjelaskan bahasa kias dan citraan yang digunakan dalam teks fiksi",
+                          "indikator":  "Menjelaskan makna bahasa kias dan citraan yang digunakan dalam puisi",
+                          "level":  "L2",
+                          "tipe_soal":  "pg_sederhana",
+                          "pertanyaan":  "Makna kias dari larik \u0027Sebab di rumah ada buku-buku yang menanti halaman baru\u0027 pada bait kedua adalah ....",
+                          "opsi":  {
+                                       "A":  "Ayah sedang menulis buku harian tentang pengalamannya melaut.",
+                                       "B":  "Ayah bekerja keras melaut demi membiayai pendidikan dan masa depan anaknya.",
+                                       "C":  "Rumah tokoh dipenuhi buku bekas yang rusak terkena air laut.",
+                                       "D":  "Anak tokoh menunggu ayahnya pulang untuk membelikan novel di dermaga."
+                                   },
+                          "pembahasan":  "\u0027Buku-buku yang menanti halaman baru\u0027 melambangkan keberlanjutan pendidikan dan masa depan anak yang menjadi alasan kegigihan ayah bekerja melaut.",
+                          "jenis_teks":  "Teks Fiksi",
+                          "stimulus_grup":  "BIND-STIM-08",
+                          "stimulus":  "Lentera di Dermaga Pagi\n\nSebelum fajar mengetuk jendela kayu,\nAyah telah menyalakan lentera di ujung perahu.\nOmbak berbisik dingin menyapa betis yang legam,\nSementara angin laut menari di antara jala yang basah.\n\nDi dermaga tua tempat camar belajar mengepak,\nKeringat ayah menetes menjadi garam harapan.\nIa tak pernah mengeluh pada badai yang datang mendadak,\nSebab di rumah ada buku-buku yang menanti halaman baru.\n\nKetika mentari naik menyepuh laut menjadi emas,\nPerahu kecil itu pulang membawa cerita dan tenaga.\nDari tangan kasar yang memeluk dayung dengan tabah,\nAku belajar arti layar yang tak gentar menantang samudra.",
+                          "kunci":  "B",
+                          "source_nomor":  23
+                      }
+                  ]
+}

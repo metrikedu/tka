@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1E40AF">
+  <meta name="description" content="Metrik — TKA Offline Suite: Aplikasi try-out offline 100% tanpa backend untuk simulasi Tes Kemampuan Akademik.">
+  <title>Metrik — TKA Offline Suite (SMP/MTs)</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icons/icon.svg">
+  <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="./assets/css/style.css?v=5.7">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./assets/icons/icon.svg" alt="Logo Metrik — TKA Offline Suite" class="brand-logo" width="36" height="36">
+        <div class="brand-text">
+          <div class="brand-name">Metrik — TKA Offline Suite</div>
+          <div class="brand-sub" id="header-context">Mode Siswa</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <nav class="mode-switcher" aria-label="Pilih mode aplikasi">
+          <button type="button" id="nav-mode-siswa" class="mode-btn is-active">Siswa</button>
+          <button type="button" id="nav-mode-guru" class="mode-btn">Guru</button>
+        </nav>
+        <span class="status-pill desktop-only" id="network-status" title="Status ketersediaan offline">Offline Siap</span>
+        <button type="button" id="btn-install-pwa" class="btn btn-outline btn-sm hidden">Pasang Aplikasi</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- VIEW 1: LANDING / LOGIN SISWA -->
+    <section id="view-landing" class="view">
+      <div class="landing-hero">
+        <div class="hero-copy">
+          <span class="eyebrow" id="hero-eyebrow">Simulasi TKA SMP/MTs · 100% Offline</span>
+          <h1 id="hero-title">Try-Out TKA SMP/MTs Resmi (4 Opsi A–D &amp; 3 Variasi Soal)</h1>
+          <p id="hero-desc">Selaras kerangka asesmen Pusmendik Kemendikdasmen untuk Matematika &amp; Bahasa Indonesia SMP/MTs. Jawaban tersimpan otomatis tiap 5 detik, dilengkapi timer, CBT split-pane, profil elemen resmi, pembahasan, dan ekspor hasil.</p>
+        </div>
+        <div class="hero-highlights">
+          <div class="highlight-card">
+            <div class="highlight-val">25–75 mnt</div>
+            <div class="highlight-lbl">Timer Otomatis</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-val">5 dtk</div>
+            <div class="highlight-lbl">Auto-Save Lokal</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-val">JSON &amp; CSV</div>
+            <div class="highlight-lbl">Ekspor Hasil</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="landing-grid">
+        <!-- Form Masuk -->
+        <div class="card login-card">
+          <div class="card-header">
+            <h2>Masuk Sesi Try-Out</h2>
+            <p class="muted">Lengkapi identitas siswa dan pilih paket soal sebelum memulai ujian.</p>
+          </div>
+          <form id="student-login-form" novalidate>
+            <div class="form-group">
+              <label for="input-nama">Nama Lengkap</label>
+              <input
+                type="text"
+                id="input-nama"
+                name="nama"
+                placeholder="Contoh: Budi Santoso"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="input-kelas">Kelas</label>
+              <input
+                type="text"
+                id="input-kelas"
+                name="kelas"
+                list="kelas-options"
+                placeholder="Contoh: XII IPA 1"
+                required
+              >
+              <datalist id="kelas-options">
+                <option value="XII IPA 1"></option>
+                <option value="XII IPA 2"></option>
+                <option value="XII IPS 1"></option>
+                <option value="XII IPS 2"></option>
+                <option value="XI IPA 1"></option>
+                <option value="XI IPS 1"></option>
+                <option value="IX A"></option>
+              </datalist>
+            </div>
+
+            <div class="form-group">
+              <div class="row-between" style="align-items:center;margin-bottom:6px;">
+                <label for="select-paket" style="margin:0;">Pilih Paket Soal</label>
+                <span class="muted" id="student-pkg-count" style="font-size:0.75rem;"></span>
+              </div>
+              <div id="student-pkg-filter-wrap" class="student-pkg-filter hidden">
+                <select id="student-filter-mapel" aria-label="Filter mata pelajaran">
+                  <option value="">Semua Mapel</option>
+                </select>
+                <input type="search" id="student-search-paket" placeholder="Cari paket…" aria-label="Cari paket soal">
+              </div>
+              <select id="select-paket" name="paket" required>
+                <option value="">Memuat paket soal…</option>
+              </select>
+            </div>
+
+            <div class="form-group hidden" id="access-code-group">
+              <label for="input-kode-akses">Kode Akses Paket</label>
+              <input
+                type="text"
+                id="input-kode-akses"
+                name="kode_akses"
+                placeholder="Masukkan kode dari guru pengawas"
+                autocomplete="off"
+              >
+            </div>
+
+            <div id="login-error" class="alert alert-danger hidden" role="alert"></div>
+
+            <button type="submit" id="btn-start-exam" class="btn btn-primary btn-lg btn-block">
+              Mulai Ujian Sekarang
+            </button>
+
+            <p class="form-note">
+              Setelah dimulai, timer berjalan terus dan jawaban otomatis dipulihkan jika halaman direfresh.
+            </p>
+          </form>
+
+          <div class="student-import-box">
+            <label for="input-student-import-pkg" class="btn btn-outline btn-sm btn-block student-import-btn">
+              + Impor Paket Soal (.json)
+              <input type="file" id="input-student-import-pkg" accept=".json,application/json" multiple hidden>
+            </label>
+            <p class="student-import-hint muted">Sudah punya file paket penuh 30 soal? Impor langsung di sini (bisa pilih beberapa file sekaligus).</p>
+            <div id="student-import-status" class="alert hidden" role="status"></div>
+          </div>
+        </div>
+
+        <!-- Pratinjau Kisi-kisi -->
+        <div class="card kisi-card">
+          <div class="card-header row-between">
+            <div>
+              <h2>Pratinjau Paket &amp; Kisi-kisi</h2>
+              <p class="muted" id="package-description">Memuat informasi paket soal…</p>
+            </div>
+            <span class="chip chip-primary" id="kisi-count-badge">0 indikator</span>
+          </div>
+
+          <div class="meta-grid" id="package-meta-summary"></div>
+
+          <div class="table-wrap">
+            <table class="kisi-table">
+              <thead>
+                <tr>
+                  <th style="width: 82px;">Kode</th>
+                  <th>Topik &amp; Indikator</th>
+                  <th class="text-center" style="width: 78px;">Level</th>
+                  <th class="text-center" style="width: 68px;">Soal</th>
+                </tr>
+              </thead>
+              <tbody id="kisi-preview-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Pembelian / Buka Akses Penuh -->
+      <section id="student-cta-card" class="card cta-commercial-card">
+        <div class="cta-commercial-copy">
+          <span class="eyebrow" id="cta-eyebrow">Paket Lengkap 30 Soal · Siap Impor</span>
+          <h3 id="cta-title">Siap Latihan Paket Penuh 30 Soal SMP/MTs?</h3>
+          <p class="muted" id="cta-desc">Coba 2 paket Demo gratis di atas, lalu buka akses penuh paket lengkap (30 soal per mapel, rumus KaTeX tajam, diagram SVG, dan pembahasan detail) untuk diimpor langsung ke aplikasi offline ini.</p>
+        </div>
+        <a id="cta-checkout-link" href="https://lynk.id/metrik" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg cta-commercial-btn">
+          Buka Akses Penuh
+        </a>
+      </section>
+
+      <!-- Riwayat Hasil Lokal -->
+      <section id="history-section" class="card history-card hidden">
+        <div class="card-header">
+          <h2>Riwayat Hasil Tersimpan</h2>
+          <p class="muted">Rekaman hasil ujian sebelumnya yang tersimpan offline di perangkat ini.</p>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </section>
+
+    <!-- VIEW 2: EXAM WORKSPACE (CBT SPLIT-PANE) -->
+    <section id="view-exam" class="view hidden">
+      <div class="cbt-topbar card">
+        <div class="cbt-topbar-left">
+          <div class="cbt-qnum-row">
+            <h2 class="cbt-soal-nomor" id="q-number-label">Soal nomor 1</h2>
+            <span class="type-chip type-pg_sederhana" id="q-type-badge">PG Sederhana</span>
+          </div>
+          <div class="cbt-font-row" role="group" aria-label="Pengatur ukuran font soal">
+            <span class="cbt-font-label">Ukuran font soal:</span>
+            <button type="button" class="font-size-btn" data-font-size="sm" title="Kecil" aria-pressed="false">A</button>
+            <button type="button" class="font-size-btn is-active" data-font-size="md" title="Sedang" aria-pressed="true">A</button>
+            <button type="button" class="font-size-btn" data-font-size="lg" title="Besar" aria-pressed="false">A</button>
+          </div>
+        </div>
+
+        <div class="cbt-topbar-right">
+          <div class="cbt-pill-row">
+            <button type="button" id="btn-info-soal" class="cbt-pill cbt-pill-blue">
+              INFORMASI SOAL
+            </button>
+            <div class="cbt-pill cbt-pill-timer" id="timer-box" aria-live="polite" title="Sisa waktu ujian">
+              Sisa Waktu : <strong id="exam-timer">01:15:00</strong>
+            </div>
+            <button type="button" id="btn-daftar-soal" class="cbt-pill cbt-pill-blue">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="3" y="3" width="5" height="5" rx="1"></rect>
+                <rect x="10" y="3" width="5" height="5" rx="1"></rect>
+                <rect x="17" y="3" width="4" height="5" rx="1"></rect>
+                <rect x="3" y="10" width="5" height="5" rx="1"></rect>
+                <rect x="10" y="10" width="5" height="5" rx="1"></rect>
+                <rect x="17" y="10" width="4" height="5" rx="1"></rect>
+                <rect x="3" y="17" width="5" height="4" rx="1"></rect>
+                <rect x="10" y="17" width="5" height="4" rx="1"></rect>
+                <rect x="17" y="17" width="4" height="4" rx="1"></rect>
+              </svg>
+              <span>Daftar Soal</span>
+            </button>
+          </div>
+          <div class="cbt-submeta-row">
+            <span id="exam-mapel-paket" class="cbt-mapel-paket">Matematika (Paket 1)</span>
+            <span class="meta-dot">•</span>
+            <span id="exam-student-info">-</span>
+            <span class="meta-dot">•</span>
+            <span id="autosave-status" class="autosave-status"><span class="save-dot"></span> Menunggu simpan…</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-progress-strip">
+        <div class="progress-info">
+          <span id="exam-progress-text">0/30 lengkap</span>
+          <span class="cbt-meta-badges">
+            <span class="badge-ind" id="q-indikator-badge">IND-01</span>
+            <span class="level-chip" id="q-level-badge">L1</span>
+          </span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="exam-progress-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Area Soal Split-Pane Responsif -->
+      <article id="cbt-split-card" class="card cbt-split-card">
+        <div id="cbt-pane-stimulus" class="cbt-pane cbt-pane-stimulus">
+          <div class="cbt-pane-label">Stimulus / Bacaan</div>
+          <div id="q-stimulus-text" class="cbt-stimulus-text"></div>
+          <div id="q-image-wrap" class="q-image-wrap hidden">
+            <img id="q-image" class="q-image" src="" alt="Gambar soal">
+            <span class="q-image-hint">Klik gambar untuk memperbesar</span>
+          </div>
+        </div>
+
+        <div id="cbt-pane-question" class="cbt-pane cbt-pane-question">
+          <div class="cbt-question-text" id="q-text">Memuat soal…</div>
+          <div id="q-type-instruction" class="q-type-instruction hidden"></div>
+          <div class="options-list" id="q-options" role="group" aria-label="Pilihan jawaban"></div>
+        </div>
+      </article>
+
+      <!-- Footer 3 Tombol Pil -->
+      <div class="cbt-footer-bar">
+        <button type="button" id="btn-prev" class="cbt-foot-btn cbt-foot-prev">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+          </svg>
+          <span>Soal sebelumnya</span>
+        </button>
+
+        <button type="button" id="btn-doubt" class="cbt-foot-btn cbt-foot-doubt" aria-pressed="false">
+          <span class="doubt-checkbox" aria-hidden="true"></span>
+          <span>Ragu-ragu</span>
+        </button>
+
+        <button type="button" id="btn-next" class="cbt-foot-btn cbt-foot-next">
+          <span>Soal berikutnya</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="M12 5l7 7-7 7"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="btn-finish-inline" class="cbt-foot-btn cbt-foot-finish hidden">
+          <span>Selesai Ujian</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <p class="shortcut-hint desktop-only">
+        Pintasan keyboard: <kbd>A</kbd>–<kbd>E</kbd> pilih jawaban · <kbd>R</kbd> tandai ragu-ragu · <kbd>←</kbd> / <kbd>→</kbd> pindah soal.
+      </p>
+
+      <!-- Modal / Drawer Daftar Soal (Desktop & Mobile) -->
+      <div id="sidebar-backdrop" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="daftar-soal-title">
+        <aside id="exam-sidebar" class="card daftar-soal-modal" aria-label="Daftar nomor soal">
+          <div class="sidebar-head">
+            <h3 id="daftar-soal-title">Daftar Soal</h3>
+            <button type="button" id="btn-close-sidebar" class="btn btn-outline btn-sm" aria-label="Tutup daftar soal">Tutup ✕</button>
+          </div>
+
+          <div class="nav-stats nav-stats-4">
+            <div class="nav-stat">
+              <span class="stat-val is-answered" id="stat-answered">0</span>
+              <span class="stat-lbl">Lengkap</span>
+            </div>
+            <div class="nav-stat">
+              <span class="stat-val is-partial" id="stat-partial">0</span>
+              <span class="stat-lbl">Sebagian</span>
+            </div>
+            <div class="nav-stat">
+              <span class="stat-val is-doubtful" id="stat-doubtful">0</span>
+              <span class="stat-lbl">Ragu</span>
+            </div>
+            <div class="nav-stat">
+              <span class="stat-val is-empty" id="stat-unanswered">30</span>
+              <span class="stat-lbl">Kosong</span>
+            </div>
+          </div>
+
+          <div id="question-nav-grid" class="nav-grid"></div>
+
+          <div class="nav-legend">
+            <span><i class="legend-box is-answered"></i> Lengkap</span>
+            <span><i class="legend-box is-partial"></i> Sebagian</span>
+            <span><i class="legend-box is-doubtful"></i> Ragu-ragu</span>
+            <span><i class="legend-box is-empty"></i> Belum</span>
+            <span><i class="legend-box is-current"></i> Aktif</span>
+          </div>
+
+          <button type="button" id="btn-finish-sidebar" class="btn btn-success btn-block">
+            Selesai &amp; Kumpulkan Ujian
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: HASIL & PEMBAHASAN -->
+    <section id="view-result" class="view hidden">
+      <div class="card result-hero">
+        <div class="result-score-wrap">
+          <div id="result-score-ring" class="score-circle is-good" style="--score-deg: 0deg;">
+            <div class="score-inner">
+              <span class="score-number" id="result-score-value">0</span>
+              <span class="score-label">Skor Akhir</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-info">
+          <span class="eyebrow" id="result-submit-reason">Dikumpulkan Manual</span>
+          <h2 id="result-package-title">Matematika — Paket 01</h2>
+          <p class="result-student">
+            Peserta: <strong id="result-student-name">-</strong> (<span id="result-student-class">-</span>)
+          </p>
+          <div class="result-meta-row">
+            <span>Durasi: <strong id="result-duration">-</strong></span>
+            <span class="meta-dot">•</span>
+            <span>Selesai: <strong id="result-submitted-at">-</strong></span>
+          </div>
+
+          <div class="result-kpi-grid">
+            <div class="kpi-box is-correct">
+              <span class="kpi-val" id="res-benar">0</span>
+              <span class="kpi-lbl">Benar</span>
+            </div>
+            <div class="kpi-box is-wrong">
+              <span class="kpi-val" id="res-salah">0</span>
+              <span class="kpi-lbl">Salah</span>
+            </div>
+            <div class="kpi-box is-empty">
+              <span class="kpi-val" id="res-kosong">0</span>
+              <span class="kpi-lbl">Kosong</span>
+            </div>
+            <div class="kpi-box is-total">
+              <span class="kpi-val" id="res-total">30</span>
+              <span class="kpi-lbl">Total Soal</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" id="btn-export-json" class="btn btn-primary">
+              Ekspor Hasil (.json)
+            </button>
+            <button type="button" id="btn-export-csv" class="btn btn-outline">
+              Ekspor Hasil (.csv)
+            </button>
+            <button type="button" id="btn-retry-exam" class="btn btn-outline">
+              Ulangi Ujian
+            </button>
+            <button type="button" id="btn-back-home" class="btn btn-ghost">
+              Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profil Kompetensi Resmi -->
+      <div class="card section-card">
+        <div class="card-header">
+          <h3 id="result-profile-title">Profil Kompetensi Resmi (TKA SMP/MTs)</h3>
+          <p class="muted">Ketuntasan berbasis skor dikotomi (1/0) per Elemen/Kompetensi serta Level Kognitif atau Jenis Teks.</p>
+        </div>
+        <div id="result-competency-profile" class="comp-profile-wrap hidden"></div>
+        <div id="result-indikator-list" class="indikator-list" style="margin-top:14px;"></div>
+      </div>
+
+      <!-- Pembahasan & Filter -->
+      <div class="card section-card">
+        <div class="card-header row-between wrap">
+          <div>
+            <h3>Pembahasan Jawaban</h3>
+            <p class="muted">Saring soal berdasarkan status jawaban untuk fokus evaluasi.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter status jawaban">
+            <button type="button" class="filter-chip is-active" data-filter="all">
+              Semua (<span id="filter-count-all">0</span>)
+            </button>
+            <button type="button" class="filter-chip is-benar" data-filter="benar">
+              Benar (<span id="filter-count-benar">0</span>)
+            </button>
+            <button type="button" class="filter-chip is-salah" data-filter="salah">
+              Salah (<span id="filter-count-salah">0</span>)
+            </button>
+            <button type="button" class="filter-chip is-kosong" data-filter="kosong">
+              Kosong (<span id="filter-count-kosong">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div id="review-list" class="review-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: MODE GURU (FASE B) -->
+    <section id="view-teacher" class="view hidden">
+      <!-- Panel Kunci PIN -->
+      <div id="teacher-lock-panel" class="card lock-panel">
+        <div class="lock-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h2>Akses Mode Guru</h2>
+        <p class="muted">Masukkan PIN lokal untuk membuka Rekap Kelas, Analisis Butir, dan Manajemen Paket Soal.</p>
+        <p id="teacher-default-pin-hint" class="pin-hint">PIN awal default: <strong>1234</strong> (dapat diubah di tab Paket &amp; Pengaturan).</p>
+
+        <form id="teacher-pin-form" class="pin-form" novalidate>
+          <input
+            type="password"
+            id="input-teacher-pin"
+            inputmode="numeric"
+            maxlength="8"
+            placeholder="Masukkan PIN"
+            autocomplete="off"
+            required
+          >
+          <div id="teacher-pin-error" class="alert alert-danger hidden" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Buka Mode Guru</button>
+        </form>
+      </div>
+
+      <!-- Dashboard Mode Guru -->
+      <div id="teacher-dashboard" class="hidden">
+        <div class="card teacher-header-card">
+          <div class="row-between wrap">
+            <div>
+              <span class="eyebrow">Mode Guru · 100% Lokal</span>
+              <h2>Rekap Kelas &amp; Analisis Butir Soal</h2>
+              <p class="muted">Impor banyak file hasil siswa (.json) sekaligus, pantau distribusi nilai, identifikasi butir perlu revisi, dan kelola paket soal.</p>
+            </div>
+            <div class="teacher-header-actions">
+              <span class="chip chip-primary" id="teacher-total-badge">0 hasil tersimpan</span>
+              <button type="button" id="btn-lock-teacher" class="btn btn-outline btn-sm">Kunci Mode Guru</button>
+            </div>
+          </div>
+
+          <div class="teacher-tabs" role="tablist" aria-label="Menu Mode Guru">
+            <button type="button" class="teacher-tab-btn is-active" data-teacher-tab="recap">Rekap Kelas</button>
+            <button type="button" class="teacher-tab-btn" data-teacher-tab="items">Analisis Butir</button>
+            <button type="button" class="teacher-tab-btn" data-teacher-tab="packages">Paket &amp; Pengaturan</button>
+          </div>
+        </div>
+
+        <!-- Bar Impor & Filter Bersama (dipakai di tab Rekap & Analisis) -->
+        <div id="teacher-shared-toolbar" class="card teacher-toolbar">
+          <div class="filter-controls">
+            <div class="toolbar-field">
+              <label for="filter-teacher-mapel">Filter Mapel</label>
+              <select id="filter-teacher-mapel">
+                <option value="">Semua Mapel</option>
+              </select>
+            </div>
+            <div class="toolbar-field">
+              <label for="filter-teacher-package">Filter Paket (package_id)</label>
+              <select id="filter-teacher-package">
+                <option value="">Belum ada data hasil</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="import-controls">
+            <label for="input-import-results" class="dropzone" id="results-dropzone">
+              <input type="file" id="input-import-results" accept=".json,application/json" multiple hidden>
+              <strong>+ Impor Hasil Siswa (.json)</strong>
+              <span>Pilih banyak file sekaligus atau seret ke sini</span>
+            </label>
+            <button type="button" id="btn-pull-local-attempts" class="btn btn-outline btn-sm">
+              Ambil dari Riwayat Lokal
+            </button>
+          </div>
+          <div id="import-status-report" class="alert hidden" role="status"></div>
+        </div>
+
+        <!-- TAB 1: REKAP KELAS -->
+        <div id="teacher-tab-recap">
+          <div id="recap-empty" class="card empty-state">
+            Belum ada hasil siswa pada filter ini. Impor satu atau beberapa file <strong>.json</strong> hasil siswa (atau klik <strong>Ambil dari Riwayat Lokal</strong>) untuk melihat rekap kelas.
+          </div>
+
+          <div id="recap-content" class="hidden">
+            <div class="teacher-kpi-grid">
+              <div class="teacher-kpi card">
+                <span class="kpi-lbl">Jumlah Siswa</span>
+                <strong class="kpi-big" id="kpi-total-students">0</strong>
+              </div>
+              <div class="teacher-kpi card">
+                <span class="kpi-lbl">Rata-rata Skor</span>
+                <strong class="kpi-big text-primary" id="kpi-avg-score">0</strong>
+              </div>
+              <div class="teacher-kpi card">
+                <span class="kpi-lbl">Skor Tertinggi</span>
+                <strong class="kpi-big text-success" id="kpi-high-score">0</strong>
+              </div>
+              <div class="teacher-kpi card">
+                <span class="kpi-lbl">Skor Terendah</span>
+                <strong class="kpi-big text-danger" id="kpi-low-score">0</strong>
+              </div>
+              <div class="teacher-kpi card">
+                <span class="kpi-lbl">Rata-rata Durasi</span>
+                <strong class="kpi-big" id="kpi-avg-duration">0m</strong>
+              </div>
+              <div class="teacher-kpi card">
+                <span class="kpi-lbl">Ketuntasan</span>
+                <strong class="kpi-big text-success" id="kpi-pass-rate">0%</strong>
+                <span class="kpi-sub" id="kpi-pass-sub">0 tuntas</span>
+              </div>
+            </div>
+
+            <div class="card section-card">
+              <div class="card-header row-between wrap">
+                <div>
+                  <h3>Distribusi Skor Kelas</h3>
+                  <p class="muted">Sebaran nilai siswa berdasarkan rentang skor 0–100.</p>
+                </div>
+              </div>
+              <div id="score-distribution-chart" class="dist-chart"></div>
+            </div>
+
+            <div class="card section-card">
+              <div class="card-header row-between wrap">
+                <div>
+                  <h3>Tabel Nilai Siswa</h3>
+                  <p class="muted">Diurutkan dan dapat dicari berdasarkan nama atau kelas.</p>
+                </div>
+                <div class="table-toolbar">
+                  <input type="search" id="input-recap-search" placeholder="Cari nama / kelas…" class="toolbar-input">
+                  <select id="select-recap-sort" class="toolbar-input">
+                    <option value="score:desc">Skor Tertinggi</option>
+                    <option value="score:asc">Skor Terendah</option>
+                    <option value="nama:asc">Nama (A–Z)</option>
+                    <option value="kelas:asc">Kelas (A–Z)</option>
+                    <option value="duration_seconds:asc">Tercepat</option>
+                    <option value="submitted_at:desc">Terbaru</option>
+                  </select>
+                  <button type="button" id="btn-export-recap-csv" class="btn btn-primary btn-sm">Ekspor Rekap (.csv)</button>
+                  <button type="button" id="btn-clear-pkg-results" class="btn btn-ghost btn-sm btn-danger-text">Bersihkan Paket</button>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th class="text-center" style="width: 56px;">No</th>
+                      <th>Nama Siswa</th>
+                      <th>Kelas</th>
+                      <th class="text-center">Skor</th>
+                      <th class="text-center">B</th>
+                      <th class="text-center">S</th>
+                      <th class="text-center">K</th>
+                      <th class="text-center">Durasi</th>
+                      <th class="text-right" style="width: 84px;">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recap-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: ANALISIS BUTIR -->
+        <div id="teacher-tab-items" class="hidden">
+          <div id="items-empty" class="card empty-state">
+            Belum ada data hasil siswa untuk dianalisis. Impor hasil siswa terlebih dahulu pada panel di atas.
+          </div>
+
+          <div id="items-content" class="hidden">
+            <div class="teacher-kpi-grid items-kpi-4">
+              <div class="teacher-kpi card">
+                <span class="kpi-lbl">Total Butir Dianalisis</span>
+                <strong class="kpi-big" id="item-kpi-total">0</strong>
+              </div>
+              <div class="teacher-kpi card">
+                <span class="kpi-lbl">Jumlah Responden (N)</span>
+                <strong class="kpi-big" id="item-kpi-students">0</strong>
+              </div>
+              <div class="teacher-kpi card">
+                <span class="kpi-lbl">Rata-rata Kesukaran (p)</span>
+                <strong class="kpi-big text-primary" id="item-kpi-avg-p">0.00</strong>
+              </div>
+              <div class="teacher-kpi card">
+                <span class="kpi-lbl">Prioritas Revisi</span>
+                <strong class="kpi-big text-warning" id="item-kpi-revision">0</strong>
+              </div>
+            </div>
+
+            <div class="card section-card">
+              <div class="card-header row-between wrap">
+                <div>
+                  <h3 id="items-profile-title">Profil Kompetensi Resmi &amp; Indikator</h3>
+                  <p class="muted">Rata-rata persentase benar dikotomi (1/0) untuk paket <strong id="items-active-pkg-label">-</strong>.</p>
+                </div>
+              </div>
+              <div id="teacher-competency-profile" class="comp-profile-wrap hidden"></div>
+              <div id="teacher-indikator-summary" class="indikator-list" style="margin-top:14px;"></div>
+            </div>
+
+            <div class="card section-card">
+              <div class="card-header row-between wrap">
+                <div>
+                  <h3>Tingkat Kesukaran &amp; Sebaran Pilihan per Nomor</h3>
+                  <p class="muted" id="items-desc-sub">Proporsi benar (p): <strong>Mudah</strong> (&gt;0,70), <strong>Sedang</strong> (0,30–0,70), <strong>Sukar</strong> (&lt;0,30). Maksimal 4 opsi (<strong>A–D</strong>) sesuai standar TKA resmi.</p>
+                </div>
+                <div class="table-toolbar">
+                  <label class="toggle-chip">
+                    <input type="checkbox" id="toggle-only-revision">
+                    <span>Hanya Prioritas Revisi</span>
+                  </label>
+                  <button type="button" id="btn-export-items-csv" class="btn btn-primary btn-sm">Ekspor Analisis (.csv)</button>
+                </div>
+              </div>
+              <div id="item-analysis-list" class="item-analysis-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: PAKET & PENGATURAN -->
+        <div id="teacher-tab-packages" class="hidden">
+          <div class="teacher-settings-grid">
+            <div class="card">
+              <div class="card-header row-between wrap">
+                <div>
+                  <h3>Manajemen Paket Soal</h3>
+                  <p class="muted"><span id="pkg-catalog-summary">Memuat katalog…</span> · Impor paket <code>.json</code> baru, atur durasi &amp; kode akses.</p>
+                </div>
+                <label for="input-import-package" class="btn btn-primary btn-sm">
+                  + Impor Paket (.json)
+                  <input type="file" id="input-import-package" accept=".json,application/json" hidden>
+                </label>
+              </div>
+              <div class="pkg-filter-bar">
+                <select id="pkg-filter-mapel" class="toolbar-input" aria-label="Filter mapel paket">
+                  <option value="">Semua Mapel</option>
+                </select>
+                <input type="search" id="pkg-search-input" class="toolbar-input" placeholder="Cari kode atau judul paket…" style="flex:1;">
+              </div>
+              <div id="pkg-import-status" class="alert hidden" role="status"></div>
+              <div id="teacher-package-list" class="pkg-manage-list"></div>
+              <div id="pkg-pagination" class="pkg-pagination hidden">
+                <button type="button" id="btn-pkg-prev" class="btn btn-outline btn-sm">← Sebelumnya</button>
+                <span id="pkg-page-info" class="muted" style="font-size:0.84rem;">Halaman 1 dari 1</span>
+                <button type="button" id="btn-pkg-next" class="btn btn-outline btn-sm">Selanjutnya →</button>
+              </div>
+            </div>
+
+            <div class="settings-side-stack">
+              <div id="dev-scale-card" class="card hidden">
+                <div class="card-header">
+                  <h3>Uji Skala &amp; Diagnostik Offline (Dev)</h3>
+                  <p class="muted">Uji kapasitas 40 paket (20 MTK + 20 BIND = 1.200 soal) di IndexedDB dan pantau status cache PWA.</p>
+                </div>
+                <div class="diag-actions">
+                  <button type="button" id="btn-generate-seed" class="btn btn-primary btn-block">Bangkitkan 40 Paket Uji (1.200 Soal)</button>
+                  <button type="button" id="btn-run-diagnostics" class="btn btn-outline btn-block">Ukur Performa &amp; Kuota Storage</button>
+                  <button type="button" id="btn-clear-seed-packages" class="btn btn-ghost btn-danger-text btn-block" disabled>Hapus Semua Paket Uji</button>
+                </div>
+                <div id="scale-diagnostics-output" class="diag-output hidden"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3>Ubah PIN Mode Guru</h3>
+                  <p class="muted">PIN disimpan secara lokal (hash SHA-256) di perangkat ini.</p>
+                </div>
+                <form id="change-pin-form" novalidate>
+                  <div class="form-group">
+                    <label for="input-old-pin">PIN Saat Ini</label>
+                    <input type="password" id="input-old-pin" inputmode="numeric" maxlength="8" required placeholder="Masukkan PIN lama">
+                  </div>
+                  <div class="form-group">
+                    <label for="input-new-pin">PIN Baru (4–8 digit angka)</label>
+                    <input type="password" id="input-new-pin" inputmode="numeric" maxlength="8" required placeholder="Contoh: 2468">
+                  </div>
+                  <div class="form-group">
+                    <label for="input-confirm-pin">Konfirmasi PIN Baru</label>
+                    <input type="password" id="input-confirm-pin" inputmode="numeric" maxlength="8" required placeholder="Ulangi PIN baru">
+                  </div>
+                  <div id="change-pin-status" class="alert hidden" role="status"></div>
+                  <button type="submit" class="btn btn-primary btn-block">Simpan PIN Baru</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <p id="footer-app-label">Metrik — TKA Offline Suite (SMP/MTs) · v5.7 · 100% Lokal &amp; Tanpa Backend</p>
+      <div class="jenjang-switcher-mini" role="navigation" aria-label="Pilih jenjang">
+        <span>Jenjang:</span>
+        <a href="?jenjang=smp" id="footer-switch-smp" class="jenjang-link is-active">SMP/MTs</a>
+        <span class="meta-dot">·</span>
+        <a href="?jenjang=sd" id="footer-switch-sd" class="jenjang-link">SD/MI</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Konfirmasi Kumpulkan -->
+  <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 id="modal-title">Konfirmasi Pengumpulan Ujian</h3>
+      <p class="muted">Setelah dikumpulkan, jawaban tidak dapat diubah lagi dan skor akan langsung dihitung.</p>
+
+      <div class="modal-stats modal-stats-4">
+        <div class="modal-stat">
+          <strong class="text-success" id="modal-answered">0</strong>
+          <span>Lengkap</span>
+        </div>
+        <div class="modal-stat">
+          <strong class="text-primary" id="modal-partial">0</strong>
+          <span>Sebagian</span>
+        </div>
+        <div class="modal-stat">
+          <strong class="text-warning" id="modal-doubtful">0</strong>
+          <span>Ragu-ragu</span>
+        </div>
+        <div class="modal-stat">
+          <strong class="text-danger" id="modal-unanswered">0</strong>
+          <span>Kosong</span>
+        </div>
+      </div>
+
+      <div id="modal-warning-text" class="alert alert-warning hidden"></div>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-modal-cancel" class="btn btn-outline">Kembali Periksa</button>
+        <button type="button" id="btn-modal-confirm" class="btn btn-success">Ya, Kumpulkan Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Informasi Soal -->
+  <div id="info-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="modal-card info-modal-card">
+      <div class="sidebar-head">
+        <h3 id="info-modal-title">Informasi Paket &amp; Petunjuk Ujian</h3>
+        <button type="button" id="btn-close-info" class="btn btn-outline btn-sm">Tutup ✕</button>
+      </div>
+      <div id="info-modal-body" class="info-modal-body"></div>
+      <div class="info-rules-box">
+        <h4>Aturan Penskoran (Dikotomi Murni 1 / 0)</h4>
+        <ul>
+          <li><strong>PG Sederhana:</strong> Pilih 1 jawaban paling tepat. Skor <strong>1</strong> jika benar, <strong>0</strong> jika salah/kosong.</li>
+          <li><strong>PG Kompleks (MCMA):</strong> Pilih semua jawaban yang benar (bisa lebih dari satu). Skor <strong>1</strong> hanya jika seluruh pilihan tepat sama persis dengan kunci; selain itu <strong>0</strong>.</li>
+          <li><strong>PG Kategori:</strong> Tentukan kategori untuk setiap pernyataan. Skor <strong>1</strong> hanya jika seluruh baris terisi dan tepat; selain itu <strong>0</strong>.</li>
+          <li>Jawaban tersimpan otomatis tiap 5 detik ke penyimpanan lokal perangkat.</li>
+        </ul>
+      </div>
+      <div class="info-jenjang-bar">
+        <span class="muted">Ganti Jenjang Etalase:</span>
+        <div class="jenjang-switcher-mini">
+          <a href="?jenjang=smp" id="info-switch-smp" class="jenjang-link is-active">SMP/MTs</a>
+          <span class="meta-dot">·</span>
+          <a href="?jenjang=sd" id="info-switch-sd" class="jenjang-link">SD/MI</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Zoom Gambar Soal -->
+  <div id="image-zoom-modal" class="modal-overlay zoom-overlay hidden" role="dialog" aria-modal="true" aria-label="Perbesar gambar soal">
+    <button type="button" id="btn-close-zoom" class="btn btn-outline zoom-close-btn" aria-label="Tutup gambar">Tutup ✕</button>
+    <img id="image-zoom-target" class="zoom-image" src="" alt="Gambar soal diperbesar">
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/vendor/katex/katex.min.js"></script>
+  <script src="./assets/vendor/katex/contrib/auto-render.min.js"></script>
+  <script src="./assets/js/config.js?v=5.7"></script>
+  <script src="./assets/js/db.js?v=5.7"></script>
+  <script src="./assets/js/tka-framework.js?v=5.7"></script>
+  <script src="./assets/js/analytics.js?v=5.7"></script>
+  <script src="./assets/js/exam-engine.js?v=5.7"></script>
+  <script src="./assets/js/app.js?v=5.7"></script>
+</body>
+</html>
