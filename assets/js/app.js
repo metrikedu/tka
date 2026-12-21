@@ -113,7 +113,36 @@
     return { success: true };
   }
 
-  // ===== Router (Mode Siswa <-> Mode Guru) =====
+  function updateUrlForMode(mode) {
+    try {
+      const url = new URL(global.location.href);
+      if (mode === 'guru') {
+        url.hash = '#guru';
+      } else {
+        url.searchParams.delete('mode');
+        url.hash = '';
+      }
+      global.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (_) {
+      if (mode === 'guru') {
+        global.history.replaceState(null, '', '#guru');
+      }
+    }
+  }
+
+  function isGuruModeRequested() {
+    try {
+      const params = new URLSearchParams(global.location.search || '');
+      if (String(params.get('mode') || '').trim().toLowerCase() === 'guru') {
+        return true;
+      }
+    } catch (_) {
+      // ignore
+    }
+    return global.location.hash === '#guru';
+  }
+
+  // ===== Router (Siswa <-> Panel Orang Tua / Guru) =====
   async function navigateToMode(mode) {
     if (mode === 'guru') {
       if (global.TKAExamEngine.isExamActive()) {
@@ -122,20 +151,14 @@
           'Sesi ujian siswa sedang berlangsung. Jawaban sudah tersimpan otomatis di perangkat.\n\nLanjutkan membuka Mode Guru?'
         );
         if (!proceed) {
-          if (global.location.hash === '#guru') {
-            global.history.replaceState(null, '', '#siswa');
-          }
+          updateUrlForMode('siswa');
           return;
         }
       }
-      if (global.location.hash !== '#guru') {
-        global.history.replaceState(null, '', '#guru');
-      }
+      updateUrlForMode('guru');
       await enterTeacherMode();
     } else {
-      if (global.location.hash !== '#siswa') {
-        global.history.replaceState(null, '', '#siswa');
-      }
+      updateUrlForMode('siswa');
       await global.TKAExamEngine.refreshPackages();
       if (global.TKAExamEngine.isExamActive()) {
         global.TKAExamEngine.setView('exam');
@@ -152,6 +175,7 @@
     const hint = el('teacher-default-pin-hint');
     if (hint) {
       hint.classList.toggle('hidden', !isDefault);
+      hint.innerHTML = 'PIN awal default: <strong>1234</strong> (dapat diubah di tab Paket &amp; Pengaturan).';
     }
 
     const lockedPanel = el('teacher-lock-panel');
@@ -167,9 +191,22 @@
       const pinInput = el('input-teacher-pin');
       if (pinInput) {
         pinInput.value = '';
-        pinInput.focus();
       }
     }
+  }
+
+  async function unlockTeacherDashboard(labelToast) {
+    teacherState.unlocked = true;
+    try {
+      global.sessionStorage.setItem(UNLOCK_STORAGE_KEY, '1');
+    } catch (_) {
+      // ignore
+    }
+    el('teacher-lock-panel')?.classList.add('hidden');
+    el('teacher-dashboard')?.classList.remove('hidden');
+    await refreshTeacherData();
+    renderTeacherView();
+    toast(labelToast || 'Mode Guru terbuka.', 'success');
   }
 
   function lockTeacherMode() {
@@ -179,10 +216,11 @@
     } catch (_) {
       // ignore
     }
-    el('teacher-lock-panel').classList.remove('hidden');
-    el('teacher-dashboard').classList.add('hidden');
-    el('teacher-pin-error').classList.add('hidden');
-    el('input-teacher-pin').value = '';
+    el('teacher-lock-panel')?.classList.remove('hidden');
+    el('teacher-dashboard')?.classList.add('hidden');
+    el('teacher-pin-error')?.classList.add('hidden');
+    const pinEl = el('input-teacher-pin');
+    if (pinEl) pinEl.value = '';
     toast('Mode Guru dikunci.', 'info');
   }
 
@@ -977,36 +1015,29 @@
     }
   }
 
-  // ===== Event Binding =====
+  // ===== Event Binding (null-safe) =====
   function bindTeacherEvents() {
-    el('nav-mode-siswa').addEventListener('click', () => navigateToMode('siswa'));
-    el('nav-mode-guru').addEventListener('click', () => navigateToMode('guru'));
-    el('btn-lock-teacher').addEventListener('click', lockTeacherMode);
+    on('nav-mode-siswa', 'click', () => navigateToMode('siswa'));
+    on('nav-mode-guru', 'click', () => navigateToMode('guru'));
+    on('btn-lock-teacher', 'click', lockTeacherMode);
 
     // PIN Unlock
-    el('teacher-pin-form').addEventListener('submit', async (e) => {
+    on('teacher-pin-form', 'submit', async (e) => {
       e.preventDefault();
-      const pin = el('input-teacher-pin').value.trim();
+      const pinInput = el('input-teacher-pin');
+      const pin = pinInput ? pinInput.value.trim() : '';
       const err = el('teacher-pin-error');
       const ok = await verifyTeacherPin(pin);
       if (!ok) {
-        err.textContent = 'PIN salah. Silakan coba lagi (default awal: 1234).';
-        err.classList.remove('hidden');
-        el('input-teacher-pin').select();
+        if (err) {
+          err.textContent = 'PIN salah. Silakan coba lagi (default awal: 1234).';
+          err.classList.remove('hidden');
+        }
+        pinInput?.select();
         return;
       }
-      err.classList.add('hidden');
-      teacherState.unlocked = true;
-      try {
-        global.sessionStorage.setItem(UNLOCK_STORAGE_KEY, '1');
-      } catch (_) {
-        // ignore
-      }
-      el('teacher-lock-panel').classList.add('hidden');
-      el('teacher-dashboard').classList.remove('hidden');
-      await refreshTeacherData();
-      renderTeacherView();
-      toast('Mode Guru terbuka.', 'success');
+      err?.classList.add('hidden');
+      await unlockTeacherDashboard('Mode Guru terbuka.');
     });
 
     // Teacher Tabs
@@ -1015,60 +1046,64 @@
     });
 
     // Package / Mapel Filters
-    el('filter-teacher-mapel').addEventListener('change', (e) => {
+    on('filter-teacher-mapel', 'change', (e) => {
       teacherState.selectedMapelFilter = e.target.value;
       teacherState.selectedPackageFilter = '';
       syncFilterOptions();
       renderTeacherView();
     });
 
-    el('filter-teacher-package').addEventListener('change', (e) => {
+    on('filter-teacher-package', 'change', (e) => {
       teacherState.selectedPackageFilter = e.target.value;
       renderTeacherView();
     });
 
     // Multi-file Result Importer
     const resultInput = el('input-import-results');
-    resultInput.addEventListener('change', async (e) => {
-      await handleImportResultFiles(e.target.files);
-      resultInput.value = '';
-    });
+    if (resultInput) {
+      resultInput.addEventListener('change', async (e) => {
+        await handleImportResultFiles(e.target.files);
+        resultInput.value = '';
+      });
+    }
 
     const dropzone = el('results-dropzone');
-    ['dragenter', 'dragover'].forEach((evt) => {
-      dropzone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        dropzone.classList.add('is-dragover');
+    if (dropzone) {
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropzone.classList.add('is-dragover');
+        });
       });
-    });
-    ['dragleave', 'drop'].forEach((evt) => {
-      dropzone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        dropzone.classList.remove('is-dragover');
+      ['dragleave', 'drop'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('is-dragover');
+        });
       });
-    });
-    dropzone.addEventListener('drop', async (e) => {
-      if (e.dataTransfer && e.dataTransfer.files) {
-        await handleImportResultFiles(e.dataTransfer.files);
-      }
-    });
+      dropzone.addEventListener('drop', async (e) => {
+        if (e.dataTransfer && e.dataTransfer.files) {
+          await handleImportResultFiles(e.dataTransfer.files);
+        }
+      });
+    }
 
-    el('btn-pull-local-attempts').addEventListener('click', pullFromLocalAttempts);
+    on('btn-pull-local-attempts', 'click', pullFromLocalAttempts);
 
     // Search & Sort Table
-    el('input-recap-search').addEventListener('input', (e) => {
+    on('input-recap-search', 'input', (e) => {
       teacherState.searchQuery = e.target.value;
       renderRecapTab();
     });
 
-    el('select-recap-sort').addEventListener('change', (e) => {
+    on('select-recap-sort', 'change', (e) => {
       const [key, dir] = e.target.value.split(':');
       teacherState.sortBy = key;
       teacherState.sortDir = dir;
       renderRecapTab();
     });
 
-    el('recap-table-body').addEventListener('click', async (e) => {
+    on('recap-table-body', 'click', async (e) => {
       const btn = e.target.closest('[data-remove-imported]');
       if (!btn) return;
       const id = btn.getAttribute('data-remove-imported');
@@ -1078,7 +1113,7 @@
       toast('Satu data hasil siswa dihapus dari rekap.', 'info');
     });
 
-    el('btn-clear-pkg-results').addEventListener('click', async () => {
+    on('btn-clear-pkg-results', 'click', async () => {
       const pkgId = teacherState.selectedPackageFilter;
       const label = pkgId ? 'paket ' + pkgId : 'semua paket';
       if (!global.confirm('Hapus semua data hasil siswa yang diimpor untuk ' + label + '?')) return;
@@ -1089,7 +1124,7 @@
     });
 
     // Export Recap CSV
-    el('btn-export-recap-csv').addEventListener('click', () => {
+    on('btn-export-recap-csv', 'click', () => {
       const filtered = getFilteredResults();
       if (filtered.length === 0) return;
       const recap = global.TKAAnalytics.computeClassRecap(filtered);
@@ -1101,12 +1136,12 @@
     });
 
     // Item Analysis Filter & Export
-    el('toggle-only-revision').addEventListener('change', (e) => {
+    on('toggle-only-revision', 'change', (e) => {
       teacherState.onlyRevision = e.target.checked;
       renderItemsTab();
     });
 
-    el('btn-export-items-csv').addEventListener('click', () => {
+    on('btn-export-items-csv', 'click', () => {
       const filtered = getFilteredResults();
       if (filtered.length === 0) return;
       const pkg = getActivePackageForAnalysis(filtered);
@@ -1119,12 +1154,14 @@
 
     // Package Management Events
     const pkgFileInput = el('input-import-package');
-    pkgFileInput.addEventListener('change', async (e) => {
-      if (e.target.files && e.target.files[0]) {
-        await handleImportPackageFile(e.target.files[0]);
-      }
-      pkgFileInput.value = '';
-    });
+    if (pkgFileInput) {
+      pkgFileInput.addEventListener('change', async (e) => {
+        if (e.target.files && e.target.files[0]) {
+          await handleImportPackageFile(e.target.files[0]);
+        }
+        pkgFileInput.value = '';
+      });
+    }
 
     on('pkg-search-input', 'input', (e) => {
       teacherState.pkgSearch = e.target.value;
@@ -1152,7 +1189,7 @@
     on('btn-clear-seed-packages', 'click', handleClearSeedDataset);
     on('btn-run-diagnostics', 'click', () => runDiagnostics());
 
-    el('teacher-package-list').addEventListener('click', async (e) => {
+    on('teacher-package-list', 'click', async (e) => {
       const saveBtn = e.target.closest('[data-save-pkg-cfg]');
       if (saveBtn) {
         const pkgId = saveBtn.getAttribute('data-save-pkg-cfg');
@@ -1183,36 +1220,42 @@
     });
 
     // Change PIN Form
-    el('change-pin-form').addEventListener('submit', async (e) => {
+    on('change-pin-form', 'submit', async (e) => {
       e.preventDefault();
-      const oldPin = el('input-old-pin').value.trim();
-      const newPin = el('input-new-pin').value.trim();
-      const confirmPin = el('input-confirm-pin').value.trim();
+      const oldPin = el('input-old-pin')?.value.trim() || '';
+      const newPin = el('input-new-pin')?.value.trim() || '';
+      const confirmPin = el('input-confirm-pin')?.value.trim() || '';
       const statusBox = el('change-pin-status');
-      statusBox.classList.remove('hidden', 'alert-success', 'alert-danger');
+      statusBox?.classList.remove('hidden', 'alert-success', 'alert-danger');
 
       if (newPin !== confirmPin) {
-        statusBox.classList.add('alert-danger');
-        statusBox.textContent = 'Konfirmasi PIN baru tidak cocok.';
+        if (statusBox) {
+          statusBox.classList.add('alert-danger');
+          statusBox.textContent = 'Konfirmasi PIN baru tidak cocok.';
+        }
         return;
       }
 
       const res = await updateTeacherPin(oldPin, newPin);
       if (!res.success) {
-        statusBox.classList.add('alert-danger');
-        statusBox.textContent = res.error;
+        if (statusBox) {
+          statusBox.classList.add('alert-danger');
+          statusBox.textContent = res.error;
+        }
         return;
       }
 
-      el('change-pin-form').reset();
-      el('teacher-default-pin-hint').classList.add('hidden');
-      statusBox.classList.add('alert-success');
-      statusBox.textContent = 'PIN Mode Guru berhasil diperbarui!';
+      el('change-pin-form')?.reset();
+      el('teacher-default-pin-hint')?.classList.add('hidden');
+      if (statusBox) {
+        statusBox.classList.add('alert-success');
+        statusBox.textContent = 'PIN Mode Guru berhasil diperbarui!';
+      }
       toast('PIN Mode Guru berhasil diubah.', 'success');
     });
 
     global.addEventListener('hashchange', () => {
-      const target = global.location.hash === '#guru' ? 'guru' : 'siswa';
+      const target = isGuruModeRequested() ? 'guru' : 'siswa';
       navigateToMode(target);
     });
   }
@@ -1233,7 +1276,7 @@
       await ensureDefaultTeacherPin();
       bindTeacherEvents();
 
-      if (global.location.hash === '#guru') {
+      if (isGuruModeRequested()) {
         await enterTeacherMode();
       } else {
         const resumed = await global.TKAExamEngine.tryAutoResumeSession();

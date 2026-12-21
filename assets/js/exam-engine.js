@@ -380,15 +380,32 @@
 
   function registerServiceWorker() {
     if (!('serviceWorker' in navigator)) return;
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing || isExamActive()) return;
+      refreshing = true;
+      try {
+        const key = 'tka_sw_reloaded_v59';
+        if (global.sessionStorage.getItem(key) === '1') return;
+        global.sessionStorage.setItem(key, '1');
+      } catch (_) {
+        // ignore
+      }
+      global.location.reload();
+    });
+
     navigator.serviceWorker.register('./sw.js', { scope: './' })
       .then((reg) => {
+        if (typeof reg.update === 'function') {
+          reg.update().catch(() => {});
+        }
         reg.addEventListener('updatefound', () => {
           const worker = reg.installing;
           if (!worker) return;
           worker.addEventListener('statechange', () => {
             if (worker.state === 'installed' && navigator.serviceWorker.controller) {
               if (!isExamActive()) {
-                showToast('Pembaruan aplikasi siap. Muat ulang halaman untuk versi terbaru.', 'info');
+                showToast('Pembaruan aplikasi siap. Memuat ulang…', 'info');
               }
             }
           });
