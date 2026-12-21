@@ -10,7 +10,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
   <link rel="apple-touch-icon" href="./assets/icons/icon.svg">
   <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="./assets/css/style.css?v=5.7">
+  <link rel="stylesheet" href="./assets/css/style.css?v=5.8">
 </head>
 <body>
   <header class="app-header">
@@ -19,15 +19,11 @@
         <img src="./assets/icons/icon.svg" alt="Logo Metrik — TKA Offline Suite" class="brand-logo" width="36" height="36">
         <div class="brand-text">
           <div class="brand-name">Metrik — TKA Offline Suite</div>
-          <div class="brand-sub" id="header-context">Mode Siswa</div>
+          <div class="brand-sub" id="header-context">Latihan Mandiri 100% Offline</div>
         </div>
       </div>
       <div class="header-actions">
-        <nav class="mode-switcher" aria-label="Pilih mode aplikasi">
-          <button type="button" id="nav-mode-siswa" class="mode-btn is-active">Siswa</button>
-          <button type="button" id="nav-mode-guru" class="mode-btn">Guru</button>
-        </nav>
-        <span class="status-pill desktop-only" id="network-status" title="Status ketersediaan offline">Offline Siap</span>
+        <span class="status-pill" id="network-status" title="Status ketersediaan offline">Offline Siap</span>
         <button type="button" id="btn-install-pwa" class="btn btn-outline btn-sm hidden">Pasang Aplikasi</button>
       </div>
     </div>
@@ -40,7 +36,7 @@
         <div class="hero-copy">
           <span class="eyebrow" id="hero-eyebrow">Simulasi TKA SMP/MTs · 100% Offline</span>
           <h1 id="hero-title">Try-Out TKA SMP/MTs Resmi (4 Opsi A–D &amp; 3 Variasi Soal)</h1>
-          <p id="hero-desc">Selaras kerangka asesmen Pusmendik Kemendikdasmen untuk Matematika &amp; Bahasa Indonesia SMP/MTs. Jawaban tersimpan otomatis tiap 5 detik, dilengkapi timer, CBT split-pane, profil elemen resmi, pembahasan, dan ekspor hasil.</p>
+          <p id="hero-desc">Selaras kerangka asesmen Pusmendik Kemendikdasmen untuk Matematika &amp; Bahasa Indonesia SMP/MTs. Jawaban tersimpan otomatis tiap 5 detik, dilengkapi timer, CBT split-pane, profil elemen resmi, pembahasan lengkap, dan rekap hasil belajar.</p>
         </div>
         <div class="hero-highlights">
           <div class="highlight-card">
@@ -52,8 +48,8 @@
             <div class="highlight-lbl">Auto-Save Lokal</div>
           </div>
           <div class="highlight-card">
-            <div class="highlight-val">JSON &amp; CSV</div>
-            <div class="highlight-lbl">Ekspor Hasil</div>
+            <div class="highlight-val">Lengkap</div>
+            <div class="highlight-lbl">Rekap &amp; Pembahasan</div>
           </div>
         </div>
       </div>
@@ -453,7 +449,7 @@
       </div>
     </section>
 
-    <!-- VIEW 4: MODE GURU (FASE B) -->
+    <!-- VIEW 4: PANEL ORANG TUA / GURU -->
     <section id="view-teacher" class="view hidden">
       <!-- Panel Kunci PIN -->
       <div id="teacher-lock-panel" class="card lock-panel">
@@ -463,9 +459,9 @@
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
         </div>
-        <h2>Akses Mode Guru</h2>
-        <p class="muted">Masukkan PIN lokal untuk membuka Rekap Kelas, Analisis Butir, dan Manajemen Paket Soal.</p>
-        <p id="teacher-default-pin-hint" class="pin-hint">PIN awal default: <strong>1234</strong> (dapat diubah di tab Paket &amp; Pengaturan).</p>
+        <h2>Panel Orang Tua / Guru</h2>
+        <p class="muted">Panel ini dipakai untuk memantau riwayat nilai, mengelola paket soal, dan mengunduh rekap hasil belajar.</p>
+        <p id="teacher-default-pin-hint" class="pin-hint">PIN default: <strong>1234</strong> (dapat diubah di tab Paket &amp; Pengaturan).</p>
 
         <form id="teacher-pin-form" class="pin-form" novalidate>
           <input
@@ -478,26 +474,32 @@
             required
           >
           <div id="teacher-pin-error" class="alert alert-danger hidden" role="alert"></div>
-          <button type="submit" class="btn btn-primary btn-lg btn-block">Buka Mode Guru</button>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Buka dengan PIN</button>
         </form>
+
+        <div class="parent-bypass-wrap">
+          <button type="button" id="btn-continue-parent" class="btn btn-outline btn-block">Lanjut sebagai Orang Tua/Pendamping</button>
+          <button type="button" id="btn-back-to-student-from-lock" class="btn btn-ghost btn-sm lock-back-btn">← Kembali ke Halaman Siswa</button>
+        </div>
       </div>
 
-      <!-- Dashboard Mode Guru -->
+      <!-- Dashboard Panel Orang Tua / Guru -->
       <div id="teacher-dashboard" class="hidden">
         <div class="card teacher-header-card">
           <div class="row-between wrap">
             <div>
-              <span class="eyebrow">Mode Guru · 100% Lokal</span>
-              <h2>Rekap Kelas &amp; Analisis Butir Soal</h2>
-              <p class="muted">Impor banyak file hasil siswa (.json) sekaligus, pantau distribusi nilai, identifikasi butir perlu revisi, dan kelola paket soal.</p>
+              <span class="eyebrow">Panel Orang Tua / Guru · 100% Lokal</span>
+              <h2>Panel Orang Tua / Guru</h2>
+              <p class="muted">Pantau riwayat nilai, kelola paket soal, lihat analisis butir, serta unduh rekap hasil belajar.</p>
             </div>
             <div class="teacher-header-actions">
               <span class="chip chip-primary" id="teacher-total-badge">0 hasil tersimpan</span>
-              <button type="button" id="btn-lock-teacher" class="btn btn-outline btn-sm">Kunci Mode Guru</button>
+              <button type="button" id="btn-back-to-student" class="btn btn-outline btn-sm">← Halaman Siswa</button>
+              <button type="button" id="btn-lock-teacher" class="btn btn-ghost btn-sm">Kunci Panel</button>
             </div>
           </div>
 
-          <div class="teacher-tabs" role="tablist" aria-label="Menu Mode Guru">
+          <div class="teacher-tabs" role="tablist" aria-label="Menu Panel Orang Tua / Guru">
             <button type="button" class="teacher-tab-btn is-active" data-teacher-tab="recap">Rekap Kelas</button>
             <button type="button" class="teacher-tab-btn" data-teacher-tab="items">Analisis Butir</button>
             <button type="button" class="teacher-tab-btn" data-teacher-tab="packages">Paket &amp; Pengaturan</button>
@@ -723,7 +725,7 @@
 
               <div class="card">
                 <div class="card-header">
-                  <h3>Ubah PIN Mode Guru</h3>
+                  <h3>Ubah PIN Panel Orang Tua / Guru</h3>
                   <p class="muted">PIN disimpan secara lokal (hash SHA-256) di perangkat ini.</p>
                 </div>
                 <form id="change-pin-form" novalidate>
@@ -752,12 +754,16 @@
 
   <footer class="app-footer">
     <div class="footer-inner">
-      <p id="footer-app-label">Metrik — TKA Offline Suite (SMP/MTs) · v5.7 · 100% Lokal &amp; Tanpa Backend</p>
-      <div class="jenjang-switcher-mini" role="navigation" aria-label="Pilih jenjang">
-        <span>Jenjang:</span>
-        <a href="?jenjang=smp" id="footer-switch-smp" class="jenjang-link is-active">SMP/MTs</a>
-        <span class="meta-dot">·</span>
-        <a href="?jenjang=sd" id="footer-switch-sd" class="jenjang-link">SD/MI</a>
+      <p id="footer-app-label">Metrik — TKA Offline Suite (SMP/MTs) · v5.8 · 100% Lokal &amp; Tanpa Backend</p>
+      <div class="footer-links">
+        <div class="jenjang-switcher-mini" role="navigation" aria-label="Pilih jenjang">
+          <span>Jenjang:</span>
+          <a href="?jenjang=smp" id="footer-switch-smp" class="jenjang-link is-active">SMP/MTs</a>
+          <span class="meta-dot">·</span>
+          <a href="?jenjang=sd" id="footer-switch-sd" class="jenjang-link">SD/MI</a>
+        </div>
+        <span class="meta-dot footer-sep">·</span>
+        <button type="button" id="btn-open-parent-panel" class="footer-panel-link">Panel Orang Tua / Guru</button>
       </div>
     </div>
   </footer>
@@ -835,11 +841,11 @@
 
   <script src="./assets/vendor/katex/katex.min.js"></script>
   <script src="./assets/vendor/katex/contrib/auto-render.min.js"></script>
-  <script src="./assets/js/config.js?v=5.7"></script>
-  <script src="./assets/js/db.js?v=5.7"></script>
-  <script src="./assets/js/tka-framework.js?v=5.7"></script>
-  <script src="./assets/js/analytics.js?v=5.7"></script>
-  <script src="./assets/js/exam-engine.js?v=5.7"></script>
-  <script src="./assets/js/app.js?v=5.7"></script>
+  <script src="./assets/js/config.js?v=5.8"></script>
+  <script src="./assets/js/db.js?v=5.8"></script>
+  <script src="./assets/js/tka-framework.js?v=5.8"></script>
+  <script src="./assets/js/analytics.js?v=5.8"></script>
+  <script src="./assets/js/exam-engine.js?v=5.8"></script>
+  <script src="./assets/js/app.js?v=5.8"></script>
 </body>
 </html>
