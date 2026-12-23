@@ -1616,7 +1616,30 @@ html, body {
 
 @media (max-width: 600px) {
   .header-inner {
-    padding: 10px 14px;
+    padding: 10px 12px;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .brand {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .brand-name {
+    font-size: 0.92rem;
+  }
+
+  .header-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    max-width: 100%;
+  }
+
+  #btn-install-pwa {
+    font-size: 0.72rem;
+    padding: 5px 10px;
   }
 
   .app-main {
@@ -2836,44 +2859,44 @@ html, body {
   font-size: 0.84rem;
 }
 
-/* Mobile-friendly PG Kategori (zero horizontal overflow at 375px!) */
+/* Mobile-friendly PG Kategori (legacy non-CBT tables only; .cbt-cat-table stays true 3-column table!) */
 @media (max-width: 600px) {
-  .category-table,
-  .category-table tbody,
-  .category-table tr,
-  .category-table td {
+  .category-table:not(.cbt-cat-table),
+  .category-table:not(.cbt-cat-table) tbody,
+  .category-table:not(.cbt-cat-table) tr,
+  .category-table:not(.cbt-cat-table) td {
     display: block;
     width: 100%;
   }
 
-  .category-table {
+  .category-table:not(.cbt-cat-table) {
     border: none;
     background: transparent;
   }
 
-  .category-table thead {
+  .category-table:not(.cbt-cat-table) thead {
     display: none;
   }
 
-  .cat-row {
+  .category-table:not(.cbt-cat-table) .cat-row {
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     background: var(--surface);
     padding: 12px;
     margin-bottom: 10px;
-    display: flex !important;
+    display: flex;
     flex-wrap: wrap;
     gap: 8px;
   }
 
-  .category-table td.cat-stmt-cell {
+  .category-table:not(.cbt-cat-table) td.cat-stmt-cell {
     width: 100%;
     padding: 0 0 6px;
     border: none;
     display: flex;
   }
 
-  .category-table td.cat-col-cell {
+  .category-table:not(.cbt-cat-table) td.cat-col-cell {
     flex: 1 1 calc(50% - 4px);
     min-width: 0;
     width: auto;
@@ -3487,25 +3510,25 @@ html, body {
     border-bottom: 2px dotted #CBD5E1;
   }
 
-  /* Keep 3-column Kategori table compact and overflow-free at 375px! */
-  .cbt-cat-table,
-  .cbt-cat-table thead,
-  .cbt-cat-table tbody {
+  /* Keep 3-column Kategori table compact, properly aligned, and overflow-free at 375px! */
+  table.cbt-cat-table {
     display: table;
     width: 100%;
+    border-collapse: collapse;
     table-layout: fixed;
   }
 
-  .cbt-cat-table thead {
+  table.cbt-cat-table thead {
     display: table-header-group;
   }
 
-  .cbt-cat-table tbody {
+  table.cbt-cat-table tbody {
     display: table-row-group;
   }
 
-  .cbt-cat-table tr {
-    display: table-row;
+  table.cbt-cat-table tr,
+  table.cbt-cat-table tr.cat-row {
+    display: table-row !important;
     border: none;
     border-radius: 0;
     padding: 0;
@@ -3513,28 +3536,30 @@ html, body {
     background: transparent;
   }
 
-  .cbt-cat-table th,
-  .cbt-cat-table td {
-    display: table-cell;
-    width: auto;
-    padding: 10px 5px;
+  table.cbt-cat-table th,
+  table.cbt-cat-table td {
+    display: table-cell !important;
+    vertical-align: middle;
+    padding: 10px 6px;
+    border-bottom: 1px solid #E2E8F0;
   }
 
-  .cbt-cat-table .cat-stmt-head,
-  .cbt-cat-table td.cat-stmt-cell {
-    width: 56%;
+  table.cbt-cat-table thead th {
+    font-size: 0.78rem;
+    border-bottom: 2px solid #334155;
+    word-break: break-word;
+  }
+
+  table.cbt-cat-table th.cat-stmt-head,
+  table.cbt-cat-table td.cat-stmt-cell {
+    width: 58%;
     text-align: left;
   }
 
-  .cbt-cat-table .cat-col-head,
-  .cbt-cat-table td.cat-col-cell {
-    width: 22%;
+  table.cbt-cat-table th.cat-col-head,
+  table.cbt-cat-table td.cat-col-cell {
+    width: 21%;
     text-align: center;
-  }
-
-  .cbt-cat-table thead th {
-    font-size: 0.76rem;
-    word-break: break-word;
   }
 
   .cat-radio-btn {
