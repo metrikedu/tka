@@ -101,7 +101,7 @@
     BRAND_NAME: 'Metrik',
     PRODUCT_NAME: 'TKA Offline Suite',
     FULL_BRAND: 'Metrik — TKA Offline Suite',
-    APP_VERSION: '5.10',
+    APP_VERSION: '5.11',
     SHOW_DEV_TOOLS: false,
     CHECKOUT_URLS,
     JENJANG_META,
