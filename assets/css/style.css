@@ -3844,3 +3844,146 @@ html, body {
     display: none;
   }
 }
+
+/* ===== v5.10 SMARTPHONE LANDSCAPE MODE (CBT SPLIT-PANE) ===== */
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 560px) {
+  .header-inner {
+    padding: 6px 14px;
+  }
+
+  .brand-logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .brand-name {
+    font-size: 0.9rem;
+  }
+
+  .brand-sub {
+    font-size: 0.7rem;
+  }
+
+  .app-main {
+    padding: 10px 12px 68px;
+  }
+
+  .cbt-topbar {
+    padding: 8px 14px;
+    margin-bottom: 8px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .cbt-topbar-left {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .cbt-soal-nomor {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .cbt-font-label,
+  .cbt-submeta-row,
+  .shortcut-hint {
+    display: none;
+  }
+
+  .cbt-topbar-right {
+    width: auto;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+
+  .cbt-pill-row {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .cbt-pill {
+    padding: 5px 10px;
+    font-size: 0.72rem;
+    gap: 5px;
+  }
+
+  .exam-progress-strip {
+    margin-bottom: 8px;
+  }
+
+  .cbt-split-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    margin-bottom: 8px;
+  }
+
+  .cbt-split-card.is-single-pane {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cbt-pane {
+    padding: 12px 14px;
+    max-height: calc(100vh - 180px);
+    min-height: 180px;
+    overflow-y: auto;
+    line-height: 1.5;
+  }
+
+  .cbt-pane-stimulus {
+    border-right: 2px dotted #CBD5E1;
+    border-bottom: none;
+  }
+
+  .cbt-pane .q-image {
+    max-height: calc(100vh - 220px);
+    object-fit: contain;
+  }
+
+  .cbt-footer-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 35;
+    margin: 0;
+    padding: 7px 14px;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.08);
+  }
+
+  .cbt-foot-btn {
+    padding: 7px 14px;
+    font-size: 0.78rem;
+  }
+
+  .landing-hero {
+    padding: 16px 18px;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero-copy {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .hero-copy h1 {
+    font-size: 1.25rem;
+  }
+
+  .hero-highlights {
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .landing-grid {
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  }
+}
