@@ -385,7 +385,7 @@
       if (refreshing || isExamActive()) return;
       refreshing = true;
       try {
-        const key = 'tka_sw_reloaded_v59';
+        const key = 'tka_sw_reloaded_v510';
         if (global.sessionStorage.getItem(key) === '1') return;
         global.sessionStorage.setItem(key, '1');
       } catch (_) {
