@@ -1,0 +1,21 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+~$*
+
+# Editor settings
+.vscode/
+.idea/
+
+# Paket komersial privat, gambar sumber, dan file authoring/kisi-kisi
+tools/paid_packages/
+tools/images/
+*.xlsx
+*.zip
